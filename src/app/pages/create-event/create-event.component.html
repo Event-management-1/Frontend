@@ -1,0 +1,144 @@
+<div class="create-event-page container-layout">
+  <!-- Left Column: Sidebar -->
+  <div class="sidebar-container">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Right Column: Create Event Form Content -->
+  <div class="content-container anim-fade">
+    <header class="page-header">
+      <h1>Create New <span class="text-gradient">Event Profile</span></h1>
+      <p>Configure your event parameters and let NegotiateAI analyze your requirements to find the best-matched suppliers.</p>
+    </header>
+
+    <div class="form-card rounded-card glass-panel">
+      <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="event-form">
+        
+        <!-- Row 1: Event Name & Type -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="name">Event Name</label>
+            <input 
+              type="text" 
+              id="name" 
+              formControlName="name" 
+              placeholder="e.g. Royal Wedding Reception"
+              [ngClass]="{'is-invalid': eventForm.get('name')?.touched && eventForm.get('name')?.invalid}"
+            >
+            <span class="error-msg" *ngIf="eventForm.get('name')?.touched && eventForm.get('name')?.invalid">
+              Event Name is required
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="type">Event Type</label>
+            <select 
+              id="type" 
+              formControlName="type"
+              [ngClass]="{'is-invalid': eventForm.get('type')?.touched && eventForm.get('type')?.invalid}"
+            >
+              <option value="" disabled selected>Select event type</option>
+              <option *ngFor="let type of eventTypes" [value]="type">{{ type }}</option>
+            </select>
+            <span class="error-msg" *ngIf="eventForm.get('type')?.touched && eventForm.get('type')?.invalid">
+              Please select an event type
+            </span>
+          </div>
+        </div>
+
+        <!-- Row 2: Location & Date -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="location">Location / City</label>
+            <input 
+              type="text" 
+              id="location" 
+              formControlName="location" 
+              placeholder="e.g. Downtown City Center"
+              [ngClass]="{'is-invalid': eventForm.get('location')?.touched && eventForm.get('location')?.invalid}"
+            >
+            <span class="error-msg" *ngIf="eventForm.get('location')?.touched && eventForm.get('location')?.invalid">
+              Event location is required
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Event Date</label>
+            <input 
+              type="date" 
+              id="date" 
+              formControlName="date"
+              [ngClass]="{'is-invalid': eventForm.get('date')?.touched && eventForm.get('date')?.invalid}"
+            >
+            <span class="error-msg" *ngIf="eventForm.get('date')?.touched && eventForm.get('date')?.invalid">
+              Please select a valid date
+            </span>
+          </div>
+        </div>
+
+        <!-- Row 3: Guests & Budget -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="guestsCount">Estimated Guests Count</label>
+            <input 
+              type="number" 
+              id="guestsCount" 
+              formControlName="guestsCount" 
+              placeholder="e.g. 200"
+              [ngClass]="{'is-invalid': eventForm.get('guestsCount')?.touched && eventForm.get('guestsCount')?.invalid}"
+            >
+            <span class="error-msg" *ngIf="eventForm.get('guestsCount')?.touched && eventForm.get('guestsCount')?.hasError('required')">
+              Guest count is required
+            </span>
+            <span class="error-msg" *ngIf="eventForm.get('guestsCount')?.touched && eventForm.get('guestsCount')?.hasError('min')">
+              Must be at least 1 guest
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Target Budget (₹)</label>
+            <input 
+              type="number" 
+              id="budget" 
+              formControlName="budget" 
+              placeholder="e.g. 500000"
+              [ngClass]="{'is-invalid': eventForm.get('budget')?.touched && eventForm.get('budget')?.invalid}"
+            >
+            <span class="error-msg" *ngIf="eventForm.get('budget')?.touched && eventForm.get('budget')?.hasError('required')">
+              Budget is required
+            </span>
+            <span class="error-msg" *ngIf="eventForm.get('budget')?.touched && eventForm.get('budget')?.hasError('min')">
+              Must be a valid positive budget amount
+            </span>
+          </div>
+        </div>
+
+        <!-- Row 4: Custom Requirements Description -->
+        <div class="form-group">
+          <label for="requirements">Specific Requirements / Themes</label>
+          <textarea 
+            id="requirements" 
+            formControlName="requirements" 
+            rows="5" 
+            placeholder="Describe what you want (e.g. Floral decoration mandap, buffet options, acoustic sound staging, candid photography)..."
+            [ngClass]="{'is-invalid': eventForm.get('requirements')?.touched && eventForm.get('requirements')?.invalid}"
+          ></textarea>
+          <span class="error-msg" *ngIf="eventForm.get('requirements')?.touched && eventForm.get('requirements')?.hasError('required')">
+            Requirements description is required
+          </span>
+          <span class="error-msg" *ngIf="eventForm.get('requirements')?.touched && eventForm.get('requirements')?.hasError('minlength')">
+            Please write at least 10 characters to let the AI process it.
+          </span>
+        </div>
+
+        <!-- Submit Button Section -->
+        <div class="submit-section">
+          <button type="submit" [disabled]="eventForm.invalid" class="btn-generate bg-gradient">
+            <span class="material-icons">auto_awesome</span> Generate Requirements Checklist
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>

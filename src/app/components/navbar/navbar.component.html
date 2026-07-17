@@ -1,0 +1,90 @@
+<nav class="navbar glass-panel">
+  <div class="nav-container">
+    <!-- Brand Logo -->
+    <a routerLink="/" class="brand" (click)="closeMobileMenu()">
+      <span class="material-icons brand-icon">handshake</span>
+      <span class="brand-text">Negotiate<span class="ai-badge">AI</span></span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Home</a>
+      
+      <ng-container *ngIf="authService.currentUser() as user">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
+        <a routerLink="/marketplace" routerLinkActive="active" class="nav-link">Marketplace</a>
+        <a routerLink="/profile" routerLinkActive="active" class="nav-link">Profile</a>
+        <a *ngIf="user.isAdmin" routerLink="/admin" routerLinkActive="active" class="nav-link admin-link">Admin</a>
+      </ng-container>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="nav-actions">
+      <!-- Dark Mode Toggle -->
+      <button class="action-btn theme-toggle" (click)="themeService.toggleTheme()" title="Toggle Dark/Light Mode">
+        <span class="material-icons">{{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }}</span>
+      </button>
+
+      <!-- Notification Bell -->
+      <button class="action-btn notification-bell" *ngIf="authService.currentUser()">
+        <span class="material-icons">notifications</span>
+        <span class="notification-badge"></span>
+      </button>
+
+      <!-- User Profile Dropdown -->
+      <ng-container *ngIf="authService.currentUser() as user; else guestActions">
+        <div class="profile-dropdown-trigger" [matMenuTriggerFor]="profileMenu">
+          <img [src]="user.avatar" [alt]="user.name" class="avatar">
+        </div>
+        <mat-menu #profileMenu="matMenu" xPosition="before" class="custom-mat-menu">
+          <div class="menu-header">
+            <p class="menu-name">{{ user.name }}</p>
+            <p class="menu-email">{{ user.email }}</p>
+          </div>
+          <hr class="menu-divider">
+          <button mat-menu-item routerLink="/profile">
+            <span class="material-icons">person</span> Profile Details
+          </button>
+          <button mat-menu-item routerLink="/dashboard">
+            <span class="material-icons">dashboard</span> User Dashboard
+          </button>
+          <button mat-menu-item *ngIf="user.isAdmin" routerLink="/admin">
+            <span class="material-icons">admin_panel_settings</span> Admin Panel
+          </button>
+          <hr class="menu-divider">
+          <button mat-menu-item (click)="logout()" class="logout-item">
+            <span class="material-icons text-danger">logout</span> <span class="text-danger">Logout</span>
+          </button>
+        </mat-menu>
+      </ng-container>
+
+      <ng-template #guestActions>
+        <div class="guest-btns">
+          <a routerLink="/login" class="btn-login">Login</a>
+          <a routerLink="/register" class="btn-register bg-gradient">Register</a>
+        </div>
+      </ng-template>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="mobile-toggle-btn" (click)="toggleMobileMenu()">
+        <span class="material-icons">{{ isMobileMenuOpen ? 'close' : 'menu' }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div class="mobile-menu anim-fade" *ngIf="isMobileMenuOpen">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="mobile-nav-link" (click)="closeMobileMenu()">Home</a>
+    <ng-container *ngIf="authService.currentUser() as user; else mobileGuest">
+      <a routerLink="/dashboard" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Dashboard</a>
+      <a routerLink="/marketplace" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Marketplace</a>
+      <a routerLink="/profile" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Profile</a>
+      <a *ngIf="user.isAdmin" routerLink="/admin" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Admin Settings</a>
+      <button class="mobile-nav-link logout-btn" (click)="logout()">Logout</button>
+    </ng-container>
+    <ng-template #mobileGuest>
+      <a routerLink="/login" class="mobile-nav-link" (click)="closeMobileMenu()">Login</a>
+      <a routerLink="/register" class="mobile-nav-link mobile-btn-register bg-gradient" (click)="closeMobileMenu()">Register</a>
+    </ng-template>
+  </div>
+</nav>

@@ -1,0 +1,81 @@
+<div class="sidebar glass-panel" *ngIf="authService.currentUser() as user">
+  <div class="user-profile-section">
+    <img [src]="user.avatar" alt="Avatar" class="sidebar-avatar">
+    <div class="user-info">
+      <h4 class="user-name">{{ user.name }}</h4>
+      <span class="user-role badge bg-gradient">{{ user.isAdmin ? 'Admin' : 'Organizer' }}</span>
+    </div>
+  </div>
+
+  <hr class="sidebar-divider">
+
+  <div class="sidebar-menu">
+    <!-- Admin Navigation -->
+    <ng-container *ngIf="user.isAdmin; else userMenu">
+      <div class="menu-label">Admin Controls</div>
+      
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="menu-item">
+        <span class="material-icons">analytics</span>
+        <span>Dashboard Overview</span>
+      </a>
+      
+      <a class="menu-item mock-item">
+        <span class="material-icons">people</span>
+        <span>Users Panel</span>
+        <span class="count-badge">42</span>
+      </a>
+
+      <a class="menu-item mock-item">
+        <span class="material-icons">storefront</span>
+        <span>Suppliers Panel</span>
+        <span class="count-badge">5</span>
+      </a>
+
+      <a class="menu-item mock-item">
+        <span class="material-icons">event</span>
+        <span>Events Panel</span>
+        <span class="count-badge">12</span>
+      </a>
+
+      <a class="menu-item mock-item">
+        <span class="material-icons">forum</span>
+        <span>Negotiations</span>
+      </a>
+
+      <a class="menu-item mock-item">
+        <span class="material-icons">assessment</span>
+        <span>Reports</span>
+      </a>
+
+      <a class="menu-item mock-item">
+        <span class="material-icons">settings</span>
+        <span>Settings</span>
+      </a>
+    </ng-container>
+
+    <!-- Standard User Navigation -->
+    <ng-template #userMenu>
+      <div class="menu-label">Organizer Panel</div>
+      
+      <a routerLink="/dashboard" routerLinkActive="active" class="menu-item">
+        <span class="material-icons">dashboard</span>
+        <span>Dashboard Home</span>
+      </a>
+
+      <a routerLink="/create-event" routerLinkActive="active" class="menu-item">
+        <span class="material-icons">add_circle</span>
+        <span>Create Event</span>
+      </a>
+
+      <a routerLink="/marketplace" routerLinkActive="active" class="menu-item">
+        <span class="material-icons">storefront</span>
+        <span>Supplier Marketplace</span>
+      </a>
+
+      <a routerLink="/profile" routerLinkActive="active" class="menu-item">
+        <span class="material-icons">person</span>
+        <span>My Profile</span>
+      </a>
+    </ng-template>
+  </div>
+</div>

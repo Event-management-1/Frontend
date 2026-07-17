@@ -1,0 +1,114 @@
+<div class="profile-page container-layout">
+  <!-- Left Side: Sidebar -->
+  <div class="sidebar-container">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Right Side: Profile Details Content -->
+  <div class="content-container anim-fade" *ngIf="authService.currentUser() as user">
+    <header class="page-header">
+      <h1>My <span class="text-gradient">User Profile</span></h1>
+      <p>Manage your account settings, update your contact details, and review your historical bookings.</p>
+    </header>
+
+    <!-- Top Card: Avatar + Form details -->
+    <div class="profile-card rounded-card glass-panel">
+      <!-- Avatar Section -->
+      <div class="avatar-block">
+        <div class="avatar-wrapper">
+          <img [src]="user.avatar" alt="Avatar" class="profile-avatar">
+          <button (click)="onChangeAvatar()" class="btn-avatar-edit" title="Change Avatar Photo">
+            <span class="material-icons">photo_camera</span>
+          </button>
+        </div>
+        <h4>{{ user.name }}</h4>
+        <span class="badge bg-gradient">{{ user.isAdmin ? 'Site Administrator' : 'Event Organizer' }}</span>
+        
+        <button (click)="logout()" class="btn-logout-sec">
+          <span class="material-icons">logout</span> Logout Account
+        </button>
+      </div>
+
+      <!-- Update Form Section -->
+      <div class="form-block">
+        <h3>Account Settings</h3>
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" formControlName="name">
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" formControlName="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" formControlName="phone">
+          </div>
+
+          <div class="form-group">
+            <label for="address">Postal Address</label>
+            <input type="text" id="address" formControlName="address">
+          </div>
+
+          <button type="submit" [disabled]="profileForm.invalid" class="btn-save bg-gradient">
+            Save Updates
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Related Event Lists -->
+    <section class="profile-grids-2">
+      <!-- Saved events -->
+      <div class="list-card rounded-card glass-panel">
+        <div class="card-title">
+          <span class="material-icons">event</span>
+          <h4>Saved Events</h4>
+        </div>
+        <div class="items-list">
+          <div class="event-row" *ngFor="let ev of savedEvents">
+            <div class="row-details">
+              <h6>{{ ev.name }}</h6>
+              <p>📍 {{ ev.location }} | 📅 {{ ev.date }}</p>
+              <span>Estimated Budget: ₹{{ ev.budget.toLocaleString('en-IN') }}</span>
+            </div>
+          </div>
+          
+          <div class="empty-list" *ngIf="savedEvents.length === 0">
+            <p>No saved events found.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Previous Invoices -->
+      <div class="list-card rounded-card glass-panel">
+        <div class="card-title">
+          <span class="material-icons">receipt_long</span>
+          <h4>Negotiation History</h4>
+        </div>
+        <div class="items-list">
+          <div class="quote-row" *ngFor="let q of savedQuotes">
+            <div class="row-details">
+              <h6>{{ q.supplierName }}</h6>
+              <p>Category: {{ q.supplierCategory }} | Saved: <strong>₹{{ q.savings.toLocaleString('en-IN') }}</strong></p>
+              <span>Total: ₹{{ q.grandTotal.toLocaleString('en-IN') }}</span>
+            </div>
+            <a [routerLink]="['/quote', q.id]" class="view-invoice-btn" title="View Invoiced Proposal">
+              <span class="material-icons">visibility</span>
+            </a>
+          </div>
+
+          <div class="empty-list" *ngIf="savedQuotes.length === 0">
+            <p>No historical invoice sheets found.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

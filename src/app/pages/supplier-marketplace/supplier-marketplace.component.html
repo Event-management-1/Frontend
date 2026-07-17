@@ -1,0 +1,127 @@
+<div class="marketplace-page container-layout">
+  <!-- Left Side: Sidebar -->
+  <div class="sidebar-container">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Right Side: Marketplace Grid -->
+  <div class="content-container anim-fade">
+    <header class="page-header">
+      <h1>Supplier <span class="text-gradient">Marketplace</span></h1>
+      <p>Browse top-rated event suppliers, filter by category and budget, and start AI-powered price negotiations instantly.</p>
+    </header>
+
+    <!-- Filters Dashboard Row -->
+    <section class="filters-card rounded-card glass-panel">
+      <div class="filter-row">
+        <!-- Search bar -->
+        <div class="filter-group search-group">
+          <label>Search Suppliers</label>
+          <div class="search-input-wrapper">
+            <span class="material-icons">search</span>
+            <input 
+              type="text" 
+              [(ngModel)]="searchQuery" 
+              (ngModelChange)="applyFilters()" 
+              placeholder="Search by name or city..."
+            >
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="filter-group">
+          <label>Category</label>
+          <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+            <option value="">All Categories</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+        <!-- Rating -->
+        <div class="filter-group">
+          <label>Minimum Rating</label>
+          <select [(ngModel)]="minRating" (change)="applyFilters()">
+            <option [value]="0">Any Rating</option>
+            <option [value]="4.5">★ 4.5 & Above</option>
+            <option [value]="4.7">★ 4.7 & Above</option>
+            <option [value]="4.8">★ 4.8 & Above</option>
+          </select>
+        </div>
+
+        <!-- Price Limit -->
+        <div class="filter-group budget-group">
+          <div class="budget-label-row">
+            <label>Max Budget</label>
+            <span>₹{{ maxPrice.toLocaleString('en-IN') }}</span>
+          </div>
+          <input 
+            type="range" 
+            [(ngModel)]="maxPrice" 
+            (ngModelChange)="applyFilters()" 
+            min="40000" 
+            max="300000" 
+            step="5000"
+            class="price-slider"
+          >
+        </div>
+
+        <!-- Actions -->
+        <div class="filter-actions-group">
+          <button (click)="resetFilters()" class="btn-reset">
+            <span class="material-icons">restart_alt</span> Clear
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supplier Listing Cards Grid -->
+    <section class="supplier-grid" *ngIf="suppliers.length > 0; else noResults">
+      <div class="supplier-card rounded-card glass-panel" *ngFor="let supplier of suppliers">
+        <div class="card-img-wrapper">
+          <img [src]="supplier.image" [alt]="supplier.name" class="supplier-img">
+          <span class="category-badge bg-gradient">{{ supplier.category }}</span>
+        </div>
+        
+        <div class="card-details">
+          <div class="title-row">
+            <h4>{{ supplier.name }}</h4>
+            <div class="rating-badge">
+              <span class="material-icons star-icon">star</span>
+              <span>{{ supplier.rating }}</span>
+            </div>
+          </div>
+          
+          <p class="location-text">
+            <span class="material-icons">place</span> {{ supplier.location }}
+          </p>
+
+          <p class="pricing-label">
+            Starting Price: <strong>₹{{ supplier.price.toLocaleString('en-IN') }}</strong>
+          </p>
+
+          <hr class="card-divider">
+
+          <div class="card-actions">
+            <a [routerLink]="['/supplier-details', supplier.id]" class="btn-details">
+              View Details
+            </a>
+            <button (click)="onNegotiate(supplier.id)" class="btn-negotiate bg-gradient">
+              <span class="material-icons">forum</span> Negotiate
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <ng-template #noResults>
+      <div class="rounded-card no-results-card">
+        <span class="material-icons no-results-icon">sentiment_dissatisfied</span>
+        <h4>No suppliers found</h4>
+        <p>Try expanding your search query, selecting another category, or adjusting the price slider range limit.</p>
+        <button (click)="resetFilters()" class="btn-action bg-gradient">Reset All Filters</button>
+      </div>
+    </ng-template>
+
+  </div>
+</div>

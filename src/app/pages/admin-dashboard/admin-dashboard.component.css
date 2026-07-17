@@ -1,0 +1,230 @@
+.admin-page {
+  padding-top: 94px;
+  padding-bottom: 40px;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Statistics row */
+.stats-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-bottom: 30px;
+}
+
+.stat-tile {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tile-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-primary-light { background-color: rgba(63, 81, 181, 0.08); }
+.bg-accent-light { background-color: rgba(123, 31, 162, 0.08); }
+.bg-success-light { background-color: rgba(46, 125, 50, 0.08); }
+.bg-warning-light { background-color: rgba(237, 108, 2, 0.08); }
+
+.tile-icon .material-icons {
+  font-size: 26px;
+}
+
+.tile-content h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.tile-content p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Admin sections grid splitting */
+.admin-sections-grid {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 992px) {
+  .admin-sections-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.admin-section-card {
+  padding: 24px;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.section-title-row .material-icons {
+  color: var(--color-primary-light);
+}
+
+.section-title-row h4 {
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: var(--text-primary);
+}
+
+/* Tables styling */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th {
+  padding: 12px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.admin-table td {
+  padding: 14px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+.admin-table tr:hover td {
+  background-color: rgba(63, 81, 181, 0.01);
+}
+
+.admin-table td .subtext {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.text-right { text-align: right !important; }
+.font-bold { font-weight: 700; color: var(--text-primary); }
+.text-success { color: var(--color-success) !important; }
+
+/* Status tags */
+.status-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--border-radius-sm);
+}
+
+.status-tag.active {
+  background-color: rgba(46, 125, 50, 0.1);
+  color: var(--color-success);
+}
+
+.status-tag.suspended {
+  background-color: rgba(211, 47, 47, 0.1);
+  color: var(--color-danger);
+}
+
+/* Buttons */
+.btn-approve {
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast);
+}
+
+.btn-approve:hover {
+  transform: translateY(-1px);
+}
+
+.approved-fade {
+  opacity: 0.5;
+  transition: opacity 0.8s ease;
+}
+
+.status-text {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-text .material-icons {
+  font-size: 16px;
+}
+
+.btn-suspend {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--color-danger);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-suspend:hover {
+  background-color: rgba(211, 47, 47, 0.05);
+}
+
+.btn-activate {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--color-success);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-activate:hover {
+  background-color: rgba(46, 125, 50, 0.05);
+}
+
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.text-success { color: var(--color-success); }

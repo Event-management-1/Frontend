@@ -1,0 +1,133 @@
+<div class="chat-page container-layout">
+  <!-- Left Side: Sidebar -->
+  <div class="sidebar-container">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Right Side: Double Column Chat Dashboard Workspace -->
+  <div class="chat-workspace rounded-card glass-panel anim-fade">
+    <!-- Chat Sidebar History list -->
+    <aside class="chat-history-sidebar">
+      <div class="sidebar-header">
+        <h5>Active Bargains</h5>
+      </div>
+      <div class="history-list">
+        <a 
+          *ngFor="let history of chatHistoryList" 
+          [routerLink]="['/chat', history.id]"
+          [class.active-chat-item]="history.id === supplierId"
+          class="history-item"
+        >
+          <div class="history-avatar bg-gradient">
+            <span class="material-icons">forum</span>
+          </div>
+          <div class="history-info">
+            <h6>{{ history.name }}</h6>
+            <span class="category-sub">{{ history.category }}</span>
+            <p class="preview-text">{{ history.preview }}</p>
+          </div>
+        </a>
+
+        <div *ngIf="chatHistoryList.length === 0" class="empty-history">
+          <p>No active chats. Start one in the Marketplace!</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Primary Chat Window -->
+    <main class="chat-window" *ngIf="session">
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <div class="supplier-chat-meta">
+          <h4>{{ session.supplierName }}</h4>
+          <span class="badge bg-gradient">{{ session.supplierCategory }}</span>
+        </div>
+        
+        <!-- Live Bargain Statistics Indicator -->
+        <div class="bargain-tracker-box">
+          <div class="price-val">
+            <span class="lbl">Current Negotiated:</span>
+            <span class="val">₹{{ session.currentNegotiatedPrice.toLocaleString('en-IN') }}</span>
+          </div>
+          <button (click)="onViewFinalQuote()" class="btn-quote-header bg-gradient">
+            View Final Quote
+          </button>
+        </div>
+      </header>
+
+      <!-- Message Thread panel -->
+      <div class="message-thread" #scrollContainer>
+        <div 
+          *ngFor="let msg of session.messages" 
+          [ngClass]="{'user-msg-row': msg.sender === 'user', 'ai-msg-row': msg.sender === 'ai'}"
+          class="msg-row"
+        >
+          <!-- Avatar -->
+          <div class="msg-avatar bg-gradient" *ngIf="msg.sender === 'ai'">
+            <span class="material-icons">smart_toy</span>
+          </div>
+          
+          <!-- Message Bubble -->
+          <div class="msg-bubble">
+            <p>{{ msg.text }}</p>
+            <span class="msg-time">{{ msg.timestamp | date:'shortTime' }}</span>
+          </div>
+        </div>
+
+        <!-- Typing Animation -->
+        <div class="msg-row ai-msg-row" *ngIf="isTyping">
+          <div class="msg-avatar bg-gradient">
+            <span class="material-icons">smart_toy</span>
+          </div>
+          <div class="msg-bubble typing-bubble">
+            <div class="typing-dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggested Chip List -->
+      <div class="chat-suggestions-container">
+        <span class="suggestion-lbl">Suggested bargaining options:</span>
+        <div class="chips-row">
+          <button 
+            *ngFor="let q of suggestedQuestions" 
+            (click)="onSuggestedChip(q)" 
+            class="suggestion-chip"
+          >
+            {{ q }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Message Input Box -->
+      <footer class="chat-footer-controls">
+        <div class="footer-input-bar">
+          <button (click)="onMockAction('Attach File')" class="bar-btn" title="Attach Document">
+            <span class="material-icons">attach_file</span>
+          </button>
+          
+          <button (click)="onMockAction('Microphone')" class="bar-btn" title="Voice Input">
+            <span class="material-icons">mic</span>
+          </button>
+
+          <input 
+            type="text" 
+            [(ngModel)]="userMessageText" 
+            (keydown.enter)="onSend()" 
+            placeholder="Ask AI proxy for a discount, custom layout packages..."
+            class="message-input"
+          >
+
+          <button (click)="onSend()" [disabled]="!userMessageText.trim()" class="btn-send bg-gradient">
+            <span class="material-icons">send</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+  </div>
+</div>

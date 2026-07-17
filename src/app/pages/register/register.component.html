@@ -1,0 +1,135 @@
+<div class="register-container">
+  <div class="bg-shape circle-1"></div>
+  <div class="bg-shape circle-2"></div>
+
+  <div class="register-card rounded-card glass-panel anim-fade">
+    <div class="card-header">
+      <span class="material-icons brand-icon text-gradient">handshake</span>
+      <h2>Create Account</h2>
+      <p>Start planning & negotiating with vendors today</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <div class="input-wrapper">
+          <span class="material-icons input-icon">person</span>
+          <input 
+            type="text" 
+            id="fullName" 
+            formControlName="fullName" 
+            placeholder="John Doe"
+            [ngClass]="{'is-invalid': registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid}"
+          >
+        </div>
+        <span class="error-msg" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid">
+          Full Name is required
+        </span>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <div class="input-wrapper">
+          <span class="material-icons input-icon">email</span>
+          <input 
+            type="email" 
+            id="email" 
+            formControlName="email" 
+            placeholder="john@example.com"
+            [ngClass]="{'is-invalid': registerForm.get('email')?.touched && registerForm.get('email')?.invalid}"
+          >
+        </div>
+        <span class="error-msg" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.hasError('required')">
+          Email is required
+        </span>
+        <span class="error-msg" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.hasError('email')">
+          Please enter a valid email address
+        </span>
+      </div>
+
+      <!-- Phone Field -->
+      <div class="form-group">
+        <label for="phone">Mobile Number</label>
+        <div class="input-wrapper">
+          <span class="material-icons input-icon">phone</span>
+          <input 
+            type="tel" 
+            id="phone" 
+            formControlName="phone" 
+            placeholder="10-digit mobile number"
+            [ngClass]="{'is-invalid': registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid}"
+          >
+        </div>
+        <span class="error-msg" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.hasError('required')">
+          Mobile number is required
+        </span>
+        <span class="error-msg" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.hasError('pattern')">
+          Please enter a valid 10-digit mobile number
+        </span>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <span class="material-icons input-icon">lock</span>
+          <input 
+            [type]="showPassword ? 'text' : 'password'" 
+            id="password" 
+            formControlName="password" 
+            placeholder="Min 8 chars, A-Z, a-z, 1-9, special symbol"
+            [ngClass]="{'is-invalid': registerForm.get('password')?.touched && registerForm.get('password')?.invalid}"
+          >
+          <button type="button" class="visibility-toggle" (click)="togglePasswordVisibility()">
+            <span class="material-icons">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
+          </button>
+        </div>
+        <span class="error-msg" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('required')">
+          Password is required
+        </span>
+        <span class="error-msg" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('minlength')">
+          Password must be at least 8 characters
+        </span>
+        <span class="error-msg" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('pattern')">
+          Password must include uppercase, lowercase, number, and special character
+        </span>
+      </div>
+
+      <!-- Confirm Password Field -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-wrapper">
+          <span class="material-icons input-icon">lock</span>
+          <input 
+            [type]="showConfirmPassword ? 'text' : 'password'" 
+            id="confirmPassword" 
+            formControlName="confirmPassword" 
+            placeholder="Re-enter password"
+            [ngClass]="{'is-invalid': registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid}"
+          >
+          <button type="button" class="visibility-toggle" (click)="toggleConfirmPasswordVisibility()">
+            <span class="material-icons">{{ showConfirmPassword ? 'visibility_off' : 'visibility' }}</span>
+          </button>
+        </div>
+        <span class="error-msg" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid">
+          Confirm password is required
+        </span>
+        <span class="error-msg" *ngIf="registerForm.touched && registerForm.hasError('passwordMismatch')">
+          Passwords do not match
+        </span>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" [disabled]="registerForm.invalid" class="btn-register bg-gradient">
+        Register Account
+      </button>
+
+      <!-- Login Redirect -->
+      <div class="card-footer">
+        <p>Already have an account? <a routerLink="/login" class="text-gradient">Login Here</a></p>
+      </div>
+    </form>
+  </div>
+</div>

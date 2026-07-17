@@ -1,0 +1,145 @@
+<div class="quote-page container-layout">
+  <!-- Left Side: Sidebar -->
+  <div class="sidebar-container no-print">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Confetti Rain Overlay -->
+  <div class="confetti-overlay" *ngIf="showConfetti">
+    <div 
+      *ngFor="let i of confettiBlocks" 
+      class="confetti" 
+      [style.left.%]="i * 2.5" 
+      [style.animation-delay.s]="i * 0.1"
+      [style.background-color]="i % 2 === 0 ? 'var(--color-primary)' : 'var(--color-accent)'"
+    ></div>
+    <div class="confetti-message">
+      <span class="material-icons success-glow">check_circle</span>
+      <h2>Booking Confirmed!</h2>
+      <p>Congratulations, your contract is locked. Redirecting to dashboard...</p>
+    </div>
+  </div>
+
+  <!-- Right Side: Invoice Content -->
+  <div class="content-container anim-fade" *ngIf="quote; else noQuote">
+    
+    <!-- Header -->
+    <header class="quote-header no-print">
+      <a [routerLink]="['/chat', quote.supplierId]" class="back-link">
+        <span class="material-icons">arrow_back</span> Return to Bargaining Chat
+      </a>
+      <div class="header-actions-row">
+        <button (click)="onDownloadPDF()" class="btn-print bg-gradient">
+          <span class="material-icons">print</span> Print / Save PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- Invoice Sheet Card -->
+    <div class="invoice-sheet rounded-card glass-panel" id="invoice">
+      <!-- Invoice Logo -->
+      <div class="invoice-top">
+        <div class="invoice-brand">
+          <span class="material-icons invoice-logo-icon">handshake</span>
+          <div>
+            <h3>Negotiate<span>AI</span></h3>
+            <p>Smart Event Booking Systems</p>
+          </div>
+        </div>
+        <div class="invoice-meta">
+          <h2>INVOICE PROPOSAL</h2>
+          <p>Quote ID: <strong>{{ quote.id }}</strong></p>
+          <p>Date Generated: {{ quote.date }}</p>
+          <span class="status-badge" [ngClass]="quote.status">{{ quote.status | uppercase }}</span>
+        </div>
+      </div>
+
+      <hr class="sheet-divider">
+
+      <!-- Addresses -->
+      <div class="invoice-details-grid">
+        <div class="address-col">
+          <h6>BILL TO (CLIENT)</h6>
+          <p class="name">Alex Mercer</p>
+          <p>742 Evergreen Terrace</p>
+          <p>Springfield</p>
+          <p>Email: alex.mercer&#64;example.com</p>
+        </div>
+
+        <div class="address-col vendor-col">
+          <h6>SUPPLIER (VENDOR)</h6>
+          <p class="name">{{ quote.supplierName }}</p>
+          <p>Category: {{ quote.supplierCategory }}</p>
+          <p>Vetted Partner ID: V-{{ quote.supplierId }}09</p>
+        </div>
+      </div>
+
+      <!-- Line items table -->
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th class="text-right">Standard Rate</th>
+            <th class="text-right">Negotiated Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>{{ quote.supplierName }} Services Package</strong>
+              <p>Custom tailored event package including standard amenities and facilities selected during negotiation.</p>
+            </td>
+            <td class="text-right">₹{{ quote.originalPrice.toLocaleString('en-IN') }}</td>
+            <td class="text-right font-bold">₹{{ quote.negotiatedPrice.toLocaleString('en-IN') }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Billing Totals breakdown -->
+      <div class="totals-section">
+        <div class="totals-table-wrapper">
+          <div class="total-row">
+            <span>Subtotal (Negotiated rate)</span>
+            <span>₹{{ quote.negotiatedPrice.toLocaleString('en-IN') }}</span>
+          </div>
+          
+          <div class="total-row savings-row">
+            <span>AI Bargaining Savings</span>
+            <span>- ₹{{ quote.savings.toLocaleString('en-IN') }}</span>
+          </div>
+
+          <div class="total-row">
+            <span>Service GST (18%)</span>
+            <span>+ ₹{{ quote.gst.toLocaleString('en-IN') }}</span>
+          </div>
+
+          <hr class="totals-divider">
+
+          <div class="total-row grand-total-row">
+            <span>Grand Total Due</span>
+            <span class="text-gradient font-bold">₹{{ quote.grandTotal.toLocaleString('en-IN') }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Footer buttons row -->
+    <div class="actions-panel no-print" *ngIf="quote.status === 'pending'">
+      <button (click)="onRejectQuote()" class="btn-reject">
+        <span class="material-icons">close</span> Reject & Continue Bargaining
+      </button>
+
+      <button (click)="onAcceptQuote()" class="btn-accept bg-gradient">
+        <span class="material-icons">check</span> Accept & Lock Booking
+      </button>
+    </div>
+
+  </div>
+
+  <ng-template #noQuote>
+    <div class="content-container text-center">
+      <h3>Invoice Details Not Found</h3>
+      <a routerLink="/dashboard">Return to Dashboard</a>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,77 @@
+<div class="login-container">
+  <div class="bg-shape circle-1"></div>
+  <div class="bg-shape circle-2"></div>
+
+  <div class="login-card rounded-card glass-panel anim-fade">
+    <div class="card-header">
+      <span class="material-icons brand-icon text-gradient">handshake</span>
+      <h2>Welcome Back</h2>
+      <p>Log in to manage your negotiations & events</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <div class="input-wrapper">
+          <span class="material-icons input-icon">email</span>
+          <input 
+            type="email" 
+            id="email" 
+            formControlName="email" 
+            placeholder="yourname@example.com"
+            [ngClass]="{'is-invalid': loginForm.get('email')?.touched && loginForm.get('email')?.invalid}"
+          >
+        </div>
+        <span class="error-msg" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.hasError('required')">
+          Email is required
+        </span>
+        <span class="error-msg" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.hasError('email')">
+          Please enter a valid email address
+        </span>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <div class="label-row">
+          <label for="password">Password</label>
+          <a class="forgot-link" (click)="onForgotPassword()">Forgot Password?</a>
+        </div>
+        <div class="input-wrapper">
+          <span class="material-icons input-icon">lock</span>
+          <input 
+            [type]="showPassword ? 'text' : 'password'" 
+            id="password" 
+            formControlName="password" 
+            placeholder="Enter password"
+            [ngClass]="{'is-invalid': loginForm.get('password')?.touched && loginForm.get('password')?.invalid}"
+          >
+          <button type="button" class="visibility-toggle" (click)="togglePasswordVisibility()">
+            <span class="material-icons">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
+          </button>
+        </div>
+        <span class="error-msg" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')">
+          Password is required
+        </span>
+        <span class="error-msg" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('minlength')">
+          Password must be at least 6 characters
+        </span>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" [disabled]="loginForm.invalid" class="btn-login bg-gradient">
+        Login
+      </button>
+
+      <!-- Registration Link -->
+      <div class="card-footer">
+        <p>Don't have an account? <a routerLink="/register" class="text-gradient">Create Account</a></p>
+      </div>
+
+      <!-- Quick Mock Admin login indicator for testing -->
+      <div class="quick-login-hint">
+        <p>💡 Tip: Use email <strong>admin&#64;negotiator.com</strong> for Admin Access</p>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,153 @@
+<div class="dashboard-page container-layout">
+  <!-- Left Side: Sidebar -->
+  <div class="sidebar-container">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Right Side: Main Dashboard Content -->
+  <div class="content-container anim-fade" *ngIf="authService.currentUser() as user">
+    
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+      <div>
+        <h1>Welcome Back, <span class="text-gradient">{{ user.name }}</span></h1>
+        <p>Manage, negotiate, and plan your events from your central command dashboard.</p>
+      </div>
+      <div class="header-actions">
+        <a routerLink="/create-event" class="btn-action bg-gradient">
+          <span class="material-icons">add</span> Create New Event
+        </a>
+      </div>
+    </header>
+
+    <!-- Statistics Cards -->
+    <section class="stats-grid">
+      <div class="rounded-card stat-tile">
+        <div class="tile-icon bg-primary-light">
+          <span class="material-icons text-gradient">savings</span>
+        </div>
+        <div class="tile-content">
+          <h3>₹{{ totalSavings.toLocaleString('en-IN') }}</h3>
+          <p>Total Negotiations Savings</p>
+        </div>
+      </div>
+
+      <div class="rounded-card stat-tile">
+        <div class="tile-icon bg-accent-light">
+          <span class="material-icons text-gradient">forum</span>
+        </div>
+        <div class="tile-content">
+          <h3>{{ activeChatsCount }}</h3>
+          <p>Active AI Negotiations</p>
+        </div>
+      </div>
+
+      <div class="rounded-card stat-tile">
+        <div class="tile-icon bg-success-light">
+          <span class="material-icons text-gradient">event_available</span>
+        </div>
+        <div class="tile-content">
+          <h3>{{ activeEventsCount }}</h3>
+          <p>Total Registered Events</p>
+        </div>
+      </div>
+
+      <div class="rounded-card stat-tile">
+        <div class="tile-icon bg-warning-light">
+          <span class="material-icons text-gradient">receipt_long</span>
+        </div>
+        <div class="tile-content">
+          <h3>{{ pendingQuotesCount }}</h3>
+          <p>Pending Quotes</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Access Actions Grid -->
+    <h3 class="section-subtitle">Quick Access Operations</h3>
+    <section class="quick-grid">
+      <a routerLink="/create-event" class="rounded-card quick-card-link">
+        <span class="material-icons text-gradient quick-icon">add_circle</span>
+        <h5>Create Event</h5>
+        <p>Register budget & request list</p>
+      </a>
+
+      <a routerLink="/marketplace" class="rounded-card quick-card-link">
+        <span class="material-icons text-gradient quick-icon">storefront</span>
+        <h5>Supplier Marketplace</h5>
+        <p>Find crystal halls, decors & DJs</p>
+      </a>
+
+      <a routerLink="/marketplace" class="rounded-card quick-card-link">
+        <span class="material-icons text-gradient quick-icon">forum</span>
+        <h5>Negotiation Chat</h5>
+        <p>Bargain rates with AI agents</p>
+      </a>
+
+      <a routerLink="/profile" class="rounded-card quick-card-link">
+        <span class="material-icons text-gradient quick-icon">person</span>
+        <h5>User Profile</h5>
+        <p>Update personal & event details</p>
+      </a>
+    </section>
+
+    <!-- Split lists: Upcoming Events and Recent Activities -->
+    <div class="dashboard-lists">
+      <!-- Upcoming Events list -->
+      <div class="rounded-card list-card">
+        <div class="card-title-row">
+          <span class="material-icons">event</span>
+          <h4>Registered Events</h4>
+        </div>
+        <div class="list-container">
+          <div class="event-item">
+            <div class="event-details">
+              <h6>Grand Royal Wedding</h6>
+              <p>Type: Wedding | Guests: 350</p>
+              <span>Date: Dec 18, 2026</span>
+            </div>
+            <span class="status-chip badge bg-gradient">Planned</span>
+          </div>
+          
+          <div class="event-item placeholder-item">
+            <p>Need more events? Click "Create New Event" above to trigger AI estimations!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activities logs -->
+      <div class="rounded-card list-card">
+        <div class="card-title-row">
+          <span class="material-icons">history</span>
+          <h4>Recent Activities</h4>
+        </div>
+        <div class="list-container">
+          <div class="activity-item">
+            <span class="material-icons text-success">chat</span>
+            <div>
+              <p>Negotiated with <strong>Crystal Palace Ballroom</strong></p>
+              <span>Saved ₹37,500 on catering packages.</span>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <span class="material-icons text-primary">add_circle</span>
+            <div>
+              <p>Created event <strong>Grand Royal Wedding</strong></p>
+              <span>Generated requirements tags via AI tool.</span>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <span class="material-icons text-accent">login</span>
+            <div>
+              <p>User logged in safely</p>
+              <span>Session authenticated successfully.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

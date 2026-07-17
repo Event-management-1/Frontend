@@ -1,0 +1,177 @@
+<div class="admin-page container-layout">
+  <!-- Left Side: Sidebar -->
+  <div class="sidebar-container">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Right Side: Admin Command Overview -->
+  <div class="content-container anim-fade">
+    <header class="page-header">
+      <h1>Admin <span class="text-gradient">Control Center</span></h1>
+      <p>Monitor platform statistics, approve new supplier listings, and audit ongoing AI-guided negotiations.</p>
+    </header>
+
+    <!-- Stats Cards Row -->
+    <section class="stats-grid">
+      <div class="rounded-card stat-tile">
+        <div class="tile-icon bg-primary-light">
+          <span class="material-icons text-gradient">people</span>
+        </div>
+        <div class="tile-content">
+          <h3>{{ activeUsers }}</h3>
+          <p>Active Platform Users</p>
+        </div>
+      </div>
+
+      <div class="rounded-card stat-tile">
+        <div class="tile-icon bg-accent-light">
+          <span class="material-icons text-gradient">storefront</span>
+        </div>
+        <div class="tile-content">
+          <h3>{{ registeredSuppliers }}</h3>
+          <p>Vetted Suppliers</p>
+        </div>
+      </div>
+
+      <div class="rounded-card stat-tile">
+        <div class="tile-icon bg-success-light">
+          <span class="material-icons text-gradient">event</span>
+        </div>
+        <div class="tile-content">
+          <h3>{{ activeEvents }}</h3>
+          <p>Active Event Profiles</p>
+        </div>
+      </div>
+
+      <div class="rounded-card stat-tile">
+        <div class="tile-icon bg-warning-light">
+          <span class="material-icons text-gradient">trending_up</span>
+        </div>
+        <div class="tile-content">
+          <h3>{{ avgSavingsRate }}%</h3>
+          <p>Average Savings Rate</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Sections -->
+    <div class="admin-sections-grid">
+      <!-- Section 1: Pending Approvals -->
+      <div class="rounded-card admin-section-card">
+        <div class="section-title-row">
+          <span class="material-icons">rate_review</span>
+          <h4>Supplier Approval Queue</h4>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Supplier Name</th>
+                <th>Category</th>
+                <th>Starting Rate</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of pendingSuppliers" [class.approved-fade]="s.status === 'Approved'">
+                <td><strong>{{ s.name }}</strong></td>
+                <td>{{ s.category }}</td>
+                <td>₹{{ s.rate.toLocaleString('en-IN') }}</td>
+                <td>
+                  <button 
+                    *ngIf="s.status === 'Pending Approval'"
+                    (click)="approveSupplier(s.id)" 
+                    class="btn-approve bg-gradient"
+                  >
+                    Approve
+                  </button>
+                  <span *ngIf="s.status === 'Approved'" class="status-text text-success">
+                    <span class="material-icons">check_circle</span> Approved
+                  </span>
+                </td>
+              </tr>
+              <tr *ngIf="pendingSuppliers.length === 0">
+                <td colspan="4" class="text-center text-muted">No pending supplier registrations.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 2: Registered Users -->
+      <div class="rounded-card admin-section-card">
+        <div class="section-title-row">
+          <span class="material-icons">people</span>
+          <h4>Registered Users</h4>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>User Details</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let u of usersList">
+                <td>
+                  <strong>{{ u.name }}</strong>
+                  <p class="subtext">{{ u.email }}</p>
+                </td>
+                <td>{{ u.phone }}</td>
+                <td>
+                  <span class="status-tag" [ngClass]="u.status">{{ u.status | uppercase }}</span>
+                </td>
+                <td>
+                  <button 
+                    (click)="suspendUser(u.email)" 
+                    [class.btn-suspend]="u.status === 'active'"
+                    [class.btn-activate]="u.status === 'suspended'"
+                  >
+                    {{ u.status === 'active' ? 'Suspend' : 'Activate' }}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Global Negotiation logs -->
+    <div class="rounded-card admin-section-card">
+      <div class="section-title-row">
+        <span class="material-icons">forum</span>
+        <h4>Ongoing & Completed AI Bargain Audits</h4>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Client (Organizer)</th>
+              <th>Supplier Partner</th>
+              <th class="text-right">Original Rate</th>
+              <th class="text-right">Negotiated Rate</th>
+              <th class="text-right">Total Savings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let log of negotiationLogs">
+              <td><strong>{{ log.user }}</strong></td>
+              <td><strong>{{ log.vendor }}</strong></td>
+              <td class="text-right">₹{{ log.original.toLocaleString('en-IN') }}</td>
+              <td class="text-right">₹{{ log.final.toLocaleString('en-IN') }}</td>
+              <td class="text-right text-success font-bold">₹{{ log.savings.toLocaleString('en-IN') }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

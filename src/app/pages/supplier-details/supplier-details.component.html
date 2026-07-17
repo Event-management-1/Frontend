@@ -1,0 +1,121 @@
+<div class="details-page container-layout">
+  <!-- Left Column: Sidebar -->
+  <div class="sidebar-container">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Right Column: Details Content -->
+  <div class="content-container anim-fade" *ngIf="supplier; else notFound">
+    <!-- Back Navigation -->
+    <a routerLink="/marketplace" class="back-link">
+      <span class="material-icons">arrow_back</span> Back to Marketplace
+    </a>
+
+    <!-- Top Grid: Image gallery on left, Booking Actions on right -->
+    <section class="top-grid">
+      <!-- Image Gallery -->
+      <div class="gallery-wrapper rounded-card glass-panel">
+        <div class="main-image-panel">
+          <img [src]="activeImage" [alt]="supplier.name" class="main-display-img">
+        </div>
+        <div class="thumbnails-row">
+          <img 
+            *ngFor="let img of supplier.gallery" 
+            [src]="img" 
+            (click)="setActiveImage(img)" 
+            [ngClass]="{'active-thumb': img === activeImage}"
+            class="thumb-img"
+            alt="Supplier gallery thumbnail"
+          >
+        </div>
+      </div>
+
+      <!-- Action Box Card -->
+      <div class="booking-card rounded-card glass-panel">
+        <span class="category-tag bg-gradient">{{ supplier.category }}</span>
+        <h2>{{ supplier.name }}</h2>
+        
+        <p class="location-text">
+          <span class="material-icons">place</span> {{ supplier.location }}
+        </p>
+
+        <div class="rating-row">
+          <div class="stars">
+            <span class="material-icons">star</span>
+            <span class="material-icons">star</span>
+            <span class="material-icons">star</span>
+            <span class="material-icons">star</span>
+            <span class="material-icons">star_half</span>
+          </div>
+          <span class="rating-num"><strong>{{ supplier.rating }}</strong> ({{ supplier.reviews.length }} Reviews)</span>
+        </div>
+
+        <hr class="divider">
+
+        <div class="price-section">
+          <p class="price-desc">Starting rate packages from</p>
+          <h2 class="price-amount text-gradient">₹{{ supplier.price.toLocaleString('en-IN') }}</h2>
+          <p class="price-gst">*Excluding 18% GST (negotiable)</p>
+        </div>
+
+        <div class="action-buttons">
+          <button (click)="onStartNegotiation()" class="btn-negotiate bg-gradient">
+            <span class="material-icons">forum</span> Start AI Negotiation
+          </button>
+          
+          <button (click)="onBookNow()" class="btn-book">
+            Book Direct Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Description and reviews grid -->
+    <section class="description-grid">
+      <!-- Main Text info -->
+      <div class="info-block rounded-card glass-panel">
+        <h3>About the Service</h3>
+        <p class="desc-text">{{ supplier.description }}</p>
+
+        <h3 class="subsection-title">Facilities & Amenities</h3>
+        <div class="facilities-chips">
+          <span *ngFor="let facility of supplier.facilities" class="facility-chip">
+            <span class="material-icons">check</span> {{ facility }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Reviews panel -->
+      <div class="reviews-block rounded-card glass-panel">
+        <h3>Past Customer Reviews</h3>
+        
+        <div class="reviews-list">
+          <div class="review-item" *ngFor="let rev of supplier.reviews">
+            <div class="review-header">
+              <div class="user-avatar-placeholder bg-gradient">
+                {{ rev.author.charAt(0) }}
+              </div>
+              <div>
+                <h5>{{ rev.author }}</h5>
+                <span class="review-date">{{ rev.date }}</span>
+              </div>
+              <div class="review-stars">
+                <span class="material-icons star-mini">star</span>
+                <span class="score">{{ rev.rating }}.0</span>
+              </div>
+            </div>
+            <p class="review-comment">"{{ rev.comment }}"</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Route fallback -->
+  <ng-template #notFound>
+    <div class="content-container text-center">
+      <h3>Supplier Not Found</h3>
+      <a routerLink="/marketplace">Back to Marketplace</a>
+    </div>
+  </ng-template>
+</div>

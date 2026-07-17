@@ -1,0 +1,204 @@
+<div class="landing-page">
+  <!-- Background Decorative Shapes -->
+  <div class="bg-shape circle-1"></div>
+  <div class="bg-shape circle-2"></div>
+  <div class="bg-shape circle-3"></div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content anim-slide-up">
+        <h1 class="hero-title">
+          Plan Your Event. <br>
+          <span class="text-gradient">Negotiated by AI.</span>
+        </h1>
+        <p class="hero-description">
+          The ultimate event management workspace. Discover top vendors, build custom requirements checklists, and let our conversational AI agent negotiate prices and generate final quotes instantly.
+        </p>
+        <div class="hero-actions">
+          <a routerLink="/register" class="btn-primary bg-gradient">Get Started Free</a>
+          <a href="#about" class="btn-secondary">Learn More</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <span class="metric-num text-gradient">15%+</span>
+            <span class="metric-label">Average Savings</span>
+          </div>
+          <div class="metric">
+            <span class="metric-num text-gradient">200+</span>
+            <span class="metric-label">Vetted Suppliers</span>
+          </div>
+          <div class="metric">
+            <span class="metric-num text-gradient">5k+</span>
+            <span class="metric-label">Events Planned</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-container anim-fade">
+        <div class="hero-illustration">
+          <div class="ill-card card-1 pulse-card">
+            <span class="material-icons text-gradient ill-icon">forum</span>
+            <div class="ill-text">
+              <h6>Negotiating...</h6>
+              <p>Requested: ₹75,000</p>
+              <span>Suggested: ₹67,500</span>
+            </div>
+          </div>
+          <div class="ill-card card-2">
+            <span class="material-icons text-gradient ill-icon">check_circle</span>
+            <div class="ill-text">
+              <h6>Quote Approved</h6>
+              <p>Saved ₹7,500 (10% Off)</p>
+            </div>
+          </div>
+          <div class="chat-mockup-blob">
+            <div class="mockup-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="mockup-body">
+              <p class="ai-msg">"I can offer a 10% discount, bringing the venue rate to ₹2,25,000."</p>
+              <p class="user-msg">"Type 'Generate Final Quote' to lock it."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="section features-section">
+    <div class="section-header">
+      <span class="section-tag bg-gradient">Core Features</span>
+      <h2>Smart event planning features</h2>
+      <p>Automate everything from finding the vendor to signing the final pricing quote.</p>
+    </div>
+    <div class="grid-container grid-3">
+      <div class="rounded-card feature-card">
+        <div class="feature-icon-wrapper">
+          <span class="material-icons text-gradient">psychology</span>
+        </div>
+        <h4>Conversational AI Negotiator</h4>
+        <p>Talk directly with an AI proxy representing each supplier. Bargain on services and packages dynamically.</p>
+      </div>
+      <div class="rounded-card feature-card">
+        <div class="feature-icon-wrapper">
+          <span class="material-icons text-gradient">shopping_cart</span>
+        </div>
+        <h4>Supplier Marketplace</h4>
+        <p>Browse through hundreds of venues, catering systems, photographers, DJs, and floral designers instantly.</p>
+      </div>
+      <div class="rounded-card feature-card">
+        <div class="feature-icon-wrapper">
+          <span class="material-icons text-gradient">description</span>
+        </div>
+        <h4>Instant Final Quotes</h4>
+        <p>Generate detailed billing invoices displaying original rates, negotiated rates, taxes (GST), and download PDFs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section services-section">
+    <div class="section-header">
+      <span class="section-tag bg-gradient">Services</span>
+      <h2>All-in-one vendor network</h2>
+      <p>Connect with suppliers across all critical categories required to host your event.</p>
+    </div>
+    <div class="services-track">
+      <div class="service-pill"><span class="material-icons">hotel</span> Venues</div>
+      <div class="service-pill"><span class="material-icons">restaurant</span> Catering</div>
+      <div class="service-pill"><span class="material-icons">photo_camera</span> Photography</div>
+      <div class="service-pill"><span class="material-icons">palette</span> Decoration</div>
+      <div class="service-pill"><span class="material-icons">music_note</span> DJ & Entertainment</div>
+    </div>
+  </section>
+
+  <!-- About Project Section -->
+  <section id="about" class="section about-section glass-panel">
+    <div class="about-grid">
+      <div class="about-content">
+        <span class="section-tag bg-gradient">About Project</span>
+        <h2>Bridging the gap between clients and suppliers</h2>
+        <p>
+          Event Management - Conversational Supplier Negotiator is a final year design project aiming to simplify supplier acquisition. In traditional event management, negotiating pricing models takes days of phone calls and emails.
+        </p>
+        <p>
+          Our application implements a client-facing negotiator chatbot trained on supplier margins. It helps clients get custom estimates, reduces negotiation friction, and provides immediate printable quote outputs.
+        </p>
+      </div>
+      <div class="about-stats-container">
+        <div class="about-stat-card bg-gradient">
+          <h3>98%</h3>
+          <p>User Satisfaction</p>
+        </div>
+        <div class="about-stat-card">
+          <h3>24/7</h3>
+          <p>Instant Bargaining Available</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section contact-section">
+    <div class="section-header">
+      <span class="section-tag bg-gradient">Get In Touch</span>
+      <h2>Have questions? Contact us</h2>
+      <p>Reach out to our project coordinator team for integrations, support, or developer feedback.</p>
+    </div>
+    <div class="contact-card rounded-card glass-panel">
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" formControlName="name" placeholder="John Doe">
+            <span class="error-msg" *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.invalid">Name is required</span>
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" formControlName="email" placeholder="john@example.com">
+            <span class="error-msg" *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid">A valid email is required</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" formControlName="message" rows="5" placeholder="Write your message details here..."></textarea>
+          <span class="error-msg" *ngIf="contactForm.get('message')?.touched && contactForm.get('message')?.invalid">Message must be at least 10 characters</span>
+        </div>
+        <button type="submit" [disabled]="contactForm.invalid" class="btn-submit bg-gradient">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer-section">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a routerLink="/" class="brand">
+          <span class="material-icons brand-icon">handshake</span>
+          <span class="brand-text">Negotiate<span class="ai-badge">AI</span></span>
+        </a>
+        <p>Modern event hosting, powered by automated conversational negotiations.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h5>Product</h5>
+          <a routerLink="/marketplace">Marketplace</a>
+          <a routerLink="/dashboard">User Dashboard</a>
+          <a routerLink="/register">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h5>Project Info</h5>
+          <a href="#about">About AI Agent</a>
+          <a href="#features">Architecture</a>
+          <a href="#contact">Contact Support</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 NegotiateAI. Built for Event Management Final Year Project. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
