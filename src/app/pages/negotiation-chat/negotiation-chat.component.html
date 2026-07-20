@@ -213,8 +213,8 @@
                 <svg viewBox="0 0 500 200" class="price-chart-svg">
                   <defs>
                     <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="var(--color-primary, #6366f1)" stop-opacity="0.35"/>
-                      <stop offset="100%" stop-color="var(--color-primary, #6366f1)" stop-opacity="0.0"/>
+                      <stop offset="0%" stop-color="var(--color-primary, #f97316)" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="var(--color-primary, #f97316)" stop-opacity="0.0"/>
                     </linearGradient>
                   </defs>
 
@@ -241,7 +241,7 @@
                   <path [attr.d]="svgAreaPath" fill="url(#chartGradient)"/>
 
                   <!-- Smooth Curve Line -->
-                  <path [attr.d]="svgLinePath" fill="none" stroke="var(--color-primary, #6366f1)" stroke-width="3.5" stroke-linecap="round"/>
+                  <path [attr.d]="svgLinePath" fill="none" stroke="var(--color-primary, #f97316)" stroke-width="3.5" stroke-linecap="round"/>
 
                   <!-- Plot Data Nodes -->
                   <g *ngFor="let pt of pricePoints; let i = index">
@@ -250,7 +250,7 @@
                       [attr.cx]="pt.x" 
                       [attr.cy]="pt.y" 
                       [attr.r]="i === pricePoints.length - 1 ? 8 : 5" 
-                      fill="var(--color-primary, #6366f1)" 
+                      fill="var(--color-primary, #f97316)" 
                       stroke="#ffffff" 
                       stroke-width="2"
                     />

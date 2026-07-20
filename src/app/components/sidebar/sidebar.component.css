@@ -38,7 +38,7 @@
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--color-primary-light);
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
 }
 
 .user-info {
@@ -65,7 +65,7 @@
   width: fit-content;
   font-weight: 700;
   letter-spacing: 0.03em;
-  box-shadow: 0 2px 6px rgba(168, 85, 247, 0.3);
+  box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3);
 }
 
 .sidebar-divider {
@@ -113,7 +113,7 @@
 }
 
 .menu-item:hover {
-  background-color: rgba(99, 102, 241, 0.08);
+  background-color: rgba(249, 115, 22, 0.10);
   color: var(--color-primary);
   transform: translateX(3px);
 }
@@ -145,15 +145,15 @@
 .count-badge {
   margin-left: auto;
   font-size: 0.72rem;
-  background-color: rgba(99, 102, 241, 0.12);
-  color: var(--color-primary);
+  background-color: rgba(249, 115, 22, 0.15);
+  color: var(--color-primary-dark);
   padding: 2px 8px;
   border-radius: var(--border-radius-full);
   font-weight: 700;
 }
 
 .dark-mode .count-badge {
-  background-color: rgba(168, 85, 247, 0.2);
+  background-color: rgba(249, 115, 22, 0.25);
   color: var(--color-accent-light);
 }
 

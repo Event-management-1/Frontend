@@ -47,7 +47,7 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));
+  filter: drop-shadow(0 2px 8px rgba(249, 115, 22, 0.3));
 }
 
 .brand-text {
@@ -65,7 +65,7 @@
   vertical-align: middle;
   font-weight: 700;
   letter-spacing: 0.05em;
-  box-shadow: 0 2px 6px rgba(168, 85, 247, 0.4);
+  box-shadow: 0 2px 6px rgba(249, 115, 22, 0.4);
 }
 
 .nav-links {
@@ -92,12 +92,12 @@
 
 .nav-link:hover {
   color: var(--color-primary);
-  background-color: rgba(99, 102, 241, 0.08);
+  background-color: rgba(249, 115, 22, 0.08);
 }
 
 .nav-link.active {
   color: var(--color-primary);
-  background-color: rgba(99, 102, 241, 0.12);
+  background-color: rgba(249, 115, 22, 0.14);
   font-weight: 700;
 }
 
@@ -190,7 +190,7 @@
 
 .btn-login:hover {
   color: var(--color-primary);
-  background-color: rgba(99, 102, 241, 0.08);
+  background-color: rgba(249, 115, 22, 0.08);
 }
 
 .btn-register {
@@ -328,7 +328,7 @@
 }
 
 ::ng-deep .mat-mdc-menu-item:hover {
-  background-color: rgba(99, 102, 241, 0.08) !important;
+  background-color: rgba(249, 115, 22, 0.08) !important;
 }
 
 ::ng-deep .mat-mdc-menu-item .material-icons {
