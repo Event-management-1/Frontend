@@ -42,10 +42,10 @@ export class CreateEventComponent {
       const formValue = this.eventForm.value;
 
       // Simulate AI analysis and requirement token vectors generation
-      setTimeout(() => {
+      setTimeout(async () => {
         const generatedReqsText = `AI Analysis: Extracting constraints... Categories matched: [Venue, Catering, Photography]. Headcount: ${formValue.guestsCount}. Budget Constraint: ₹${formValue.budget.toLocaleString('en-IN')}. Focus keywords found in user input. Requirements successfully vectorized!`;
         
-        const savedEvent = this.eventService.saveEvent({
+        const savedEvent = await this.eventService.saveEvent({
           ...formValue,
           generatedReqsText
         });

@@ -37,10 +37,10 @@ export class FinalQuoteComponent implements OnInit {
     this.confettiBlocks = Array.from({ length: 40 }, (_, idx) => idx);
   }
 
-  onAcceptQuote() {
+  async onAcceptQuote() {
     if (!this.quote) return;
 
-    this.quoteService.updateQuoteStatus(this.quote.id, 'accepted');
+    await this.quoteService.updateQuoteStatus(this.quote.id, 'accepted');
     this.showConfetti = true;
     this.toastService.show(`Booking Quote Accepted! Savings of ₹${this.quote.savings.toLocaleString('en-IN')} locked in.`, 'success', 5000);
 
@@ -50,10 +50,10 @@ export class FinalQuoteComponent implements OnInit {
     }, 4000);
   }
 
-  onRejectQuote() {
+  async onRejectQuote() {
     if (!this.quote) return;
 
-    this.quoteService.updateQuoteStatus(this.quote.id, 'rejected');
+    await this.quoteService.updateQuoteStatus(this.quote.id, 'rejected');
     this.toastService.show('Quote rejected. Re-opening negotiation chat.', 'warning');
     this.router.navigate(['/chat', this.quote.supplierId]);
   }

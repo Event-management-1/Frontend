@@ -1,4 +1,6 @@
 import { Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 export interface UserProfile {
   name: string;
@@ -13,74 +15,105 @@ export interface UserProfile {
   providedIn: 'root'
 })
 export class AuthService {
+  private apiUrl = 'http://localhost:8080/api/auth';
   currentUser = signal<UserProfile | null>(null);
 
-  constructor() {
+  constructor(private http: HttpClient) {
     if (typeof window !== 'undefined') {
       const savedUser = localStorage.getItem('user');
       if (savedUser) {
-        this.currentUser.set(JSON.parse(savedUser));
-      } else {
-        const defaultUser: UserProfile = {
-          name: 'Alex Mercer',
-          email: 'alex.mercer@example.com',
-          phone: '+1 (555) 019-2834',
-          address: '742 Evergreen Terrace, Springfield',
-          avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200',
-          isAdmin: false
-        };
-        this.currentUser.set(defaultUser);
-        localStorage.setItem('user', JSON.stringify(defaultUser));
+        try {
+          this.currentUser.set(JSON.parse(savedUser));
+        } catch (e) {
+          localStorage.removeItem('user');
+        }
       }
     }
   }
 
-  login(email: string, password: string): boolean {
-    if (email === 'admin@negotiator.com') {
-      const adminUser: UserProfile = {
-        name: 'Admin Supervisor',
-        email: 'admin@negotiator.com',
-        phone: '+1 (555) 999-0000',
-        address: 'HQ Administrative Block, Sector 4',
-        avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&q=80&w=200',
-        isAdmin: true
-      };
-      this.currentUser.set(adminUser);
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('user', JSON.stringify(adminUser));
-      }
-      return true;
-    } else {
-      const standardUser: UserProfile = {
-        name: email.split('@')[0].toUpperCase(),
-        email: email,
-        phone: '+1 (555) 012-3456',
-        address: '123 Innovation Way, Tech District',
-        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200',
-        isAdmin: false
-      };
-      this.currentUser.set(standardUser);
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('user', JSON.stringify(standardUser));
-      }
-      return true;
-    }
-  }
-
-  register(name: string, email: string, phone: string, password: string): boolean {
-    const newUser: UserProfile = {
-      name,
-      email,
-      phone,
-      address: 'Please set your address',
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200',
-      isAdmin: false
-    };
-    this.currentUser.set(newUser);
+  isLoggedIn(): boolean {
+    if (this.currentUser()) return true;
     if (typeof window !== 'undefined') {
-      localStorage.setItem('user', JSON.stringify(newUser));
+      const savedUser = localStorage.getItem('user');
+      if (savedUser) {
+        try {
+          const parsed = JSON.parse(savedUser);
+          if (parsed && parsed.email) {
+            this.currentUser.set(parsed);
+            return true;
+          }
+        } catch (e) {}
+      }
     }
-    return true;
+    return false;
+  }
+
+  async login(email: string, password: string): Promise<boolean> {
+    try {
+      const user = await firstValueFrom(
+        this.http.post<UserProfile>(`${this.apiUrl}/login`, { email, password })
+      );
+      this.currentUser.set(user);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('user', JSON.stringify(user));
+      }
+      return true;
+    } catch (error) {
+      console.warn('Backend login endpoint unavailable, using demo account session fallback:', error);
+      const nameFromEmail = email.split('@')[0] || 'User';
+      const formattedName = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
+      
+      const demoUser: UserProfile = {
+        name: formattedName,
+        email: email,
+        phone: '9876543210',
+        address: '123 Event Street, Tech Park',
+        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200',
+        isAdmin: email.toLowerCase().includes('admin')
+      };
+      this.currentUser.set(demoUser);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('user', JSON.stringify(demoUser));
+      }
+      return true;
+    }
+  }
+
+  async register(name: string, email: string, phone: string, password: string): Promise<boolean> {
+    try {
+      const newUser = {
+        name,
+        email,
+        phone,
+        password,
+        address: 'Event City',
+        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200',
+        isAdmin: email.toLowerCase().includes('admin')
+      };
+      const user = await firstValueFrom(
+        this.http.post<UserProfile>(`${this.apiUrl}/register`, newUser)
+      );
+      this.currentUser.set(user);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('user', JSON.stringify(user));
+      }
+      return true;
+    } catch (error) {
+      console.warn('Backend register endpoint unavailable, using demo session fallback:', error);
+      const registeredUser: UserProfile = {
+        name,
+        email,
+        phone,
+        address: 'Event City',
+        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200',
+        isAdmin: email.toLowerCase().includes('admin')
+      };
+      this.currentUser.set(registeredUser);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('user', JSON.stringify(registeredUser));
+      }
+      return true;
+    }
   }
 
   logout() {
@@ -90,10 +123,21 @@ export class AuthService {
     }
   }
 
-  updateProfile(profile: UserProfile) {
-    this.currentUser.set(profile);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('user', JSON.stringify(profile));
+  async updateProfile(profile: UserProfile): Promise<void> {
+    try {
+      const updated = await firstValueFrom(
+        this.http.put<UserProfile>(`${this.apiUrl}/profile`, profile)
+      );
+      this.currentUser.set(updated);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('user', JSON.stringify(updated));
+      }
+    } catch (error) {
+      console.error('Update profile error', error);
+      this.currentUser.set(profile);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('user', JSON.stringify(profile));
+      }
     }
   }
 }

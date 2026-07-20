@@ -28,10 +28,12 @@ export class SupplierDetailsComponent implements OnInit {
     this.route.paramMap.subscribe(params => {
       const id = params.get('id');
       if (id) {
-        this.supplier = this.supplierService.getSupplierById(id);
-        if (this.supplier) {
-          this.activeImage = this.supplier.image;
-        }
+        this.supplierService.getSupplierById(id).subscribe(supplier => {
+          this.supplier = supplier;
+          if (this.supplier) {
+            this.activeImage = this.supplier.image;
+          }
+        });
       }
     });
   }

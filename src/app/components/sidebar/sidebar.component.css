@@ -2,9 +2,12 @@
   width: 100%;
   height: auto;
   border-radius: var(--border-radius-lg);
-  padding: 24px;
+  padding: 20px 16px;
   border: 1px solid var(--border-color);
-  background-color: var(--bg-secondary);
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -13,31 +16,35 @@
 
 @media (min-width: 992px) {
   .sidebar {
-    height: calc(100vh - 110px);
+    height: calc(100vh - 120px);
     position: sticky;
-    top: 94px;
+    top: 92px;
   }
 }
 
 .user-profile-section {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 4px;
+  gap: 14px;
+  padding: 8px 12px;
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color);
 }
 
 .sidebar-avatar {
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--color-primary-light);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
 }
 
 .user-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .user-name {
@@ -47,37 +54,41 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 130px;
+  max-width: 140px;
 }
 
 .user-role {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   padding: 2px 8px;
-  border-radius: var(--border-radius-sm);
+  border-radius: var(--border-radius-full);
   color: #ffffff;
   width: fit-content;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 6px rgba(168, 85, 247, 0.3);
 }
 
 .sidebar-divider {
   border: none;
   border-top: 1px solid var(--border-color);
+  margin: 2px 0;
 }
 
 .sidebar-menu {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .menu-label {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
   color: var(--text-muted);
-  letter-spacing: 0.5px;
-  margin-top: 8px;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
   margin-bottom: 4px;
+  padding-left: 8px;
 }
 
 .menu-item {
@@ -86,33 +97,37 @@
   gap: 12px;
   text-decoration: none;
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  font-weight: 500;
-  padding: 10px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 11px 14px;
   border-radius: var(--border-radius-md);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: all var(--transition-fast);
   cursor: pointer;
+  position: relative;
 }
 
 .menu-item .material-icons {
   font-size: 20px;
   color: var(--text-muted);
-  transition: color var(--transition-fast);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 .menu-item:hover {
-  background-color: var(--bg-primary);
+  background-color: rgba(99, 102, 241, 0.08);
   color: var(--color-primary);
+  transform: translateX(3px);
 }
 
 .menu-item:hover .material-icons {
   color: var(--color-primary);
+  transform: scale(1.1);
 }
 
 .menu-item.active {
   background: var(--brand-gradient);
   color: #ffffff !important;
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
 }
 
 .menu-item.active .material-icons {
@@ -120,7 +135,7 @@
 }
 
 .mock-item {
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 .mock-item:hover {
@@ -129,20 +144,20 @@
 
 .count-badge {
   margin-left: auto;
-  font-size: 0.75rem;
-  background-color: rgba(63, 81, 181, 0.1);
+  font-size: 0.72rem;
+  background-color: rgba(99, 102, 241, 0.12);
   color: var(--color-primary);
-  padding: 2px 6px;
-  border-radius: var(--border-radius-sm);
-  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--border-radius-full);
+  font-weight: 700;
 }
 
 .dark-mode .count-badge {
-  background-color: rgba(174, 82, 212, 0.2);
+  background-color: rgba(168, 85, 247, 0.2);
   color: var(--color-accent-light);
 }
 
 .menu-item.active .count-badge {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
 }

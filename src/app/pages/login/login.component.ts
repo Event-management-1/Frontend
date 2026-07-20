@@ -34,14 +34,14 @@ export class LoginComponent {
     this.showPassword = !this.showPassword;
   }
 
-  onSubmit() {
+  async onSubmit() {
     if (this.loginForm.valid) {
       this.loadingService.show();
       const { email, password } = this.loginForm.value;
 
       // Simulate network request delay
-      setTimeout(() => {
-        const success = this.authService.login(email, password);
+      setTimeout(async () => {
+        const success = await this.authService.login(email, password);
         this.loadingService.hide();
 
         if (success) {

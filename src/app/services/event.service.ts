@@ -1,31 +1,36 @@
 import { Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { EventReqs } from '../models/event.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EventService {
-  events = signal<EventReqs[]>([
-    {
-      id: 'e1',
-      name: 'Grand Royal Wedding',
-      type: 'Wedding',
-      location: 'Downtown City Center',
-      date: '2026-12-18',
-      guestsCount: 350,
-      budget: 500000,
-      requirements: 'Requires premium catering, floral decoration, sound system, photography, and a large indoor stage.',
-      generatedReqsText: 'AI Requirements Vector: CATEGORY: [Venue, Decoration, Photography, Catering, DJ] | HEADCOUNT: 350 | BUDGET: 500,000 | STYLE: Premium/Traditional. Critical keywords extracted: premium, floral, stage, sound.'
-    }
-  ]);
+  private apiUrl = 'http://localhost:8080/api/events';
+  events = signal<EventReqs[]>([]);
 
-  saveEvent(event: EventReqs) {
-    const newEvent = { ...event, id: 'e' + (this.events().length + 1) };
-    this.events.update(curr => [newEvent, ...curr]);
-    return newEvent;
+  constructor(private http: HttpClient) {
+    this.loadEvents();
+  }
+
+  loadEvents() {
+    this.http.get<EventReqs[]>(this.apiUrl).subscribe({
+      next: (data) => this.events.set(data),
+      error: (err) => console.error('Error loading events', err)
+    });
+  }
+
+  async saveEvent(event: EventReqs): Promise<EventReqs> {
+    const saved = await firstValueFrom(
+      this.http.post<EventReqs>(this.apiUrl, event)
+    );
+    this.loadEvents();
+    return saved;
   }
 
   getEvents() {
     return this.events;
   }
 }
+

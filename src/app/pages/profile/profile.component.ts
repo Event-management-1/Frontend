@@ -55,7 +55,7 @@ export class ProfileComponent implements OnInit {
     this.savedQuotes = this.quoteService.getQuotes()();
   }
 
-  onSubmit() {
+  async onSubmit() {
     if (this.profileForm.valid && this.authService.currentUser()) {
       const user = this.authService.currentUser() as UserProfile;
       const updated: UserProfile = {
@@ -63,12 +63,12 @@ export class ProfileComponent implements OnInit {
         ...this.profileForm.value
       };
       
-      this.authService.updateProfile(updated);
+      await this.authService.updateProfile(updated);
       this.toastService.show('Profile updated successfully!', 'success');
     }
   }
 
-  onChangeAvatar() {
+  async onChangeAvatar() {
     // Mock avatar rotation choice
     const avatars = [
       'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200',
@@ -82,7 +82,7 @@ export class ProfileComponent implements OnInit {
       const currIdx = avatars.indexOf(currentUser.avatar);
       const nextIdx = (currIdx + 1) % avatars.length;
       currentUser.avatar = avatars[nextIdx];
-      this.authService.updateProfile(currentUser);
+      await this.authService.updateProfile(currentUser);
       this.toastService.show('Avatar photo updated!', 'success');
     }
   }

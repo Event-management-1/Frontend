@@ -1,6 +1,6 @@
 .quote-page {
   padding-top: 94px;
-  padding-bottom: 40px;
+  padding-bottom: 50px;
 }
 
 /* Header actions toolbar */
@@ -11,18 +11,37 @@
   margin-bottom: 24px;
 }
 
+.back-link {
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--color-primary);
+}
+
+.back-link .material-icons {
+  font-size: 18px;
+}
+
 .btn-print {
   border: none;
   color: #ffffff;
-  font-weight: 600;
-  padding: 12px 24px;
-  border-radius: var(--border-radius-md);
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: var(--border-radius-full);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -37,8 +56,11 @@
 
 /* Invoice Sheet Layout */
 .invoice-sheet {
-  padding: 50px;
-  background-color: var(--bg-secondary);
+  padding: 50px 44px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xl);
+  border-radius: var(--border-radius-lg);
 }
 
 .invoice-top {
@@ -56,32 +78,36 @@
 }
 
 .invoice-logo-icon {
-  font-size: 40px;
+  font-size: 44px;
   background: var(--brand-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));
 }
 
 .invoice-brand h3 {
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: 1.6rem;
+  font-weight: 850;
   color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
 .invoice-brand h3 span {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   background: var(--brand-gradient);
   color: #ffffff;
-  padding: 2px 6px;
-  border-radius: var(--border-radius-sm);
-  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: var(--border-radius-full);
+  margin-left: 6px;
   vertical-align: middle;
+  font-weight: 700;
 }
 
 .invoice-brand p {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
+  font-weight: 600;
 }
 
 .invoice-meta {
@@ -92,34 +118,37 @@
 }
 
 .invoice-meta h2 {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 900;
   color: var(--text-primary);
+  letter-spacing: 0.05em;
 }
 
 .invoice-meta p {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .status-badge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: var(--border-radius-sm);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: var(--border-radius-full);
   width: fit-content;
   align-self: flex-end;
-  margin-top: 4px;
+  margin-top: 6px;
+  letter-spacing: 0.05em;
 }
 
-.status-badge.pending { background-color: rgba(237, 108, 2, 0.1); color: var(--color-warning); }
-.status-badge.accepted { background-color: rgba(46, 125, 50, 0.1); color: var(--color-success); }
-.status-badge.rejected { background-color: rgba(211, 47, 47, 0.1); color: var(--color-danger); }
+.status-badge.pending { background-color: rgba(245, 158, 11, 0.15); color: var(--color-warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+.status-badge.accepted { background-color: rgba(16, 185, 129, 0.15); color: var(--color-success); border: 1px solid rgba(16, 185, 129, 0.3); }
+.status-badge.rejected { background-color: rgba(239, 68, 68, 0.15); color: var(--color-danger); border: 1px solid rgba(239, 68, 68, 0.3); }
 
 .sheet-divider {
   border: none;
   border-top: 1px solid var(--border-color);
-  margin: 30px 0;
+  margin: 32px 0;
 }
 
 /* Addresses */
@@ -136,22 +165,23 @@
 }
 
 .address-col h6 {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 800;
   color: var(--text-muted);
   margin-bottom: 12px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .address-col p {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .address-col .name {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 4px;
 }
@@ -167,36 +197,37 @@
 .items-table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .items-table th {
-  background-color: rgba(63, 81, 181, 0.04);
-  padding: 12px 16px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  background-color: rgba(99, 102, 241, 0.06);
+  padding: 14px 18px;
+  font-size: 0.82rem;
+  font-weight: 800;
   text-transform: uppercase;
   color: var(--text-primary);
   border-bottom: 1px solid var(--border-color);
   text-align: left;
+  letter-spacing: 0.05em;
 }
 
 .items-table td {
-  padding: 18px 16px;
-  font-size: 0.9rem;
+  padding: 20px 18px;
+  font-size: 0.92rem;
   border-bottom: 1px solid var(--border-color);
   color: var(--text-secondary);
 }
 
 .items-table td p {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   margin-top: 4px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .text-right { text-align: right !important; }
-.font-bold { font-weight: 700; color: var(--text-primary); }
+.font-bold { font-weight: 800; color: var(--text-primary); }
 
 /* Totals section */
 .totals-section {
@@ -206,22 +237,27 @@
 
 .totals-table-wrapper {
   width: 100%;
-  max-width: 380px;
+  max-width: 400px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  background-color: var(--bg-primary);
+  padding: 20px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color);
 }
 
 .total-row {
   display: flex;
   justify-content: space-between;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .savings-row {
   color: var(--color-success);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .totals-divider {
@@ -231,8 +267,9 @@
 }
 
 .grand-total-row {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   color: var(--text-primary);
+  font-weight: 850;
 }
 
 /* Actions footer toolbar */
@@ -240,36 +277,37 @@
   display: flex;
   gap: 16px;
   justify-content: flex-end;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .btn-reject {
   background: transparent;
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
-  padding: 14px 24px;
-  border-radius: var(--border-radius-md);
+  padding: 14px 26px;
+  border-radius: var(--border-radius-full);
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .btn-reject:hover {
-  background-color: var(--bg-primary);
+  background-color: rgba(239, 68, 68, 0.08);
   color: var(--color-danger);
+  border-color: var(--color-danger);
 }
 
 .btn-accept {
   border: none;
   color: #ffffff;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
-  padding: 14px 28px;
-  border-radius: var(--border-radius-md);
+  padding: 14px 32px;
+  border-radius: var(--border-radius-full);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -290,7 +328,9 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(15, 15, 22, 0.9);
+  background-color: rgba(9, 13, 22, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   z-index: 9999;
   display: flex;
   justify-content: center;
@@ -304,28 +344,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   animation: slideInUp 0.5s ease-out;
 }
 
 .success-glow {
-  font-size: 72px;
-  color: #ffffff;
-  text-shadow: 0 0 20px var(--color-primary-light);
+  font-size: 78px;
+  color: var(--color-success);
+  filter: drop-shadow(0 0 25px rgba(16, 185, 129, 0.6));
   animation: float 3s infinite ease-in-out;
 }
 
 .confetti-message h2 {
-  font-size: 2.5rem;
-  font-weight: 800;
+  font-size: 2.6rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
 }
 
 .confetti-message p {
-  opacity: 0.8;
+  opacity: 0.9;
   font-size: 1.1rem;
 }
 
-/* PRINT MEDIA STYLING (Hides everything except the invoice sheet card) */
+/* PRINT MEDIA STYLING */
 @media print {
   body {
     background-color: #ffffff !important;

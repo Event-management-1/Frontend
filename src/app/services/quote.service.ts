@@ -1,75 +1,50 @@
 import { Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { FinalQuote } from '../models/quote.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class QuoteService {
-  quotes = signal<FinalQuote[]>([
-    {
-      id: 'q1',
-      supplierId: '1',
-      supplierName: 'Crystal Palace Ballroom',
-      supplierCategory: 'Venue',
-      originalPrice: 250000,
-      negotiatedPrice: 212500,
-      savings: 37500,
-      gst: 38250,
-      grandTotal: 250750,
-      status: 'pending',
-      date: '2026-07-16'
-    }
-  ]);
+  private apiUrl = 'http://localhost:8080/api/quotes';
+  quotes = signal<FinalQuote[]>([]);
 
-  createQuoteFromNegotiation(
+  constructor(private http: HttpClient) {
+    this.loadQuotes();
+  }
+
+  loadQuotes() {
+    this.http.get<FinalQuote[]>(this.apiUrl).subscribe({
+      next: (data) => this.quotes.set(data),
+      error: (err) => console.error('Error loading quotes', err)
+    });
+  }
+
+  async createQuoteFromNegotiation(
     supplierId: string,
     supplierName: string,
     category: string,
     originalPrice: number,
     negotiatedPrice: number
-  ): FinalQuote {
-    const existing = this.quotes().find(
-      q => q.supplierId === supplierId && q.status === 'pending'
+  ): Promise<FinalQuote> {
+    const payload = { supplierId, supplierName, category, originalPrice, negotiatedPrice };
+    const quote = await firstValueFrom(
+      this.http.post<FinalQuote>(this.apiUrl, payload)
     );
-    if (existing) {
-      // Update price if negotiated further
-      existing.negotiatedPrice = negotiatedPrice;
-      existing.savings = originalPrice - negotiatedPrice;
-      existing.gst = Math.round(negotiatedPrice * 0.18);
-      existing.grandTotal = negotiatedPrice + existing.gst;
-      this.quotes.update(curr => [...curr]);
-      return existing;
-    }
-
-    const savings = originalPrice - negotiatedPrice;
-    const gst = Math.round(negotiatedPrice * 0.18);
-    const grandTotal = negotiatedPrice + gst;
-
-    const newQuote: FinalQuote = {
-      id: 'q' + (this.quotes().length + 1),
-      supplierId,
-      supplierName,
-      supplierCategory: category,
-      originalPrice,
-      negotiatedPrice,
-      savings,
-      gst,
-      grandTotal,
-      status: 'pending',
-      date: new Date().toISOString().split('T')[0]
-    };
-
-    this.quotes.update(curr => [newQuote, ...curr]);
-    return newQuote;
+    this.loadQuotes();
+    return quote;
   }
 
   getQuotes() {
     return this.quotes;
   }
 
-  updateQuoteStatus(quoteId: string, status: 'accepted' | 'rejected') {
-    this.quotes.update(curr =>
-      curr.map(q => (q.id === quoteId ? { ...q, status } : q))
+  async updateQuoteStatus(quoteId: string, status: 'accepted' | 'rejected'): Promise<void> {
+    await firstValueFrom(
+      this.http.put(`${this.apiUrl}/${quoteId}/status`, { status })
     );
+    this.loadQuotes();
   }
 }
+

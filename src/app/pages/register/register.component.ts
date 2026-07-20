@@ -52,13 +52,13 @@ export class RegisterComponent {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
-  onSubmit() {
+  async onSubmit() {
     if (this.registerForm.valid) {
       this.loadingService.show();
       const { fullName, email, phone, password } = this.registerForm.value;
 
-      setTimeout(() => {
-        const success = this.authService.register(fullName, email, phone, password);
+      setTimeout(async () => {
+        const success = await this.authService.register(fullName, email, phone, password);
         this.loadingService.hide();
 
         if (success) {

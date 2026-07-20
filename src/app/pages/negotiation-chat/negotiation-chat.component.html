@@ -5,7 +5,7 @@
   </div>
 
   <!-- Right Side: Double Column Chat Dashboard Workspace -->
-  <div class="chat-workspace rounded-card glass-panel anim-fade">
+  <div class="chat-workspace rounded-card glass-panel anim-fade" [ngClass]="'view-' + activeViewMode">
     <!-- Chat Sidebar History list -->
     <aside class="chat-history-sidebar">
       <div class="sidebar-header">
@@ -34,100 +34,290 @@
       </div>
     </aside>
 
-    <!-- Primary Chat Window -->
-    <main class="chat-window" *ngIf="session">
-      <!-- Chat Header -->
+    <!-- Main Content Area: Header + Chat & Chart Workspace -->
+    <div class="chat-main-container" *ngIf="session">
+      <!-- Shared Header -->
       <header class="chat-header">
         <div class="supplier-chat-meta">
           <h4>{{ session.supplierName }}</h4>
           <span class="badge bg-gradient">{{ session.supplierCategory }}</span>
         </div>
-        
-        <!-- Live Bargain Statistics Indicator -->
-        <div class="bargain-tracker-box">
+
+        <!-- View Mode Switcher & Bargain Tracker -->
+        <div class="header-right-actions">
+          <!-- View Mode Toggle Buttons -->
+          <div class="view-toggle-group">
+            <button 
+              (click)="setViewMode('split')" 
+              [class.active]="activeViewMode === 'split'"
+              class="toggle-btn" 
+              title="Split View"
+            >
+              <span class="material-icons">view_column</span>
+              <span class="toggle-lbl">Split</span>
+            </button>
+            <button 
+              (click)="setViewMode('chat')" 
+              [class.active]="activeViewMode === 'chat'"
+              class="toggle-btn" 
+              title="Chat Only"
+            >
+              <span class="material-icons">chat</span>
+              <span class="toggle-lbl">Chat</span>
+            </button>
+            <button 
+              (click)="setViewMode('chart')" 
+              [class.active]="activeViewMode === 'chart'"
+              class="toggle-btn" 
+              title="AI Analytics & Chart"
+            >
+              <span class="material-icons">show_chart</span>
+              <span class="toggle-lbl">AI Chart</span>
+            </button>
+          </div>
+
+          <!-- Price & Action -->
           <div class="price-val">
-            <span class="lbl">Current Negotiated:</span>
+            <span class="lbl">Current Negotiated</span>
             <span class="val">₹{{ session.currentNegotiatedPrice.toLocaleString('en-IN') }}</span>
           </div>
+          
           <button (click)="onViewFinalQuote()" class="btn-quote-header bg-gradient">
             View Final Quote
           </button>
         </div>
       </header>
 
-      <!-- Message Thread panel -->
-      <div class="message-thread" #scrollContainer>
-        <div 
-          *ngFor="let msg of session.messages" 
-          [ngClass]="{'user-msg-row': msg.sender === 'user', 'ai-msg-row': msg.sender === 'ai'}"
-          class="msg-row"
-        >
-          <!-- Avatar -->
-          <div class="msg-avatar bg-gradient" *ngIf="msg.sender === 'ai'">
-            <span class="material-icons">smart_toy</span>
-          </div>
-          
-          <!-- Message Bubble -->
-          <div class="msg-bubble">
-            <p>{{ msg.text }}</p>
-            <span class="msg-time">{{ msg.timestamp | date:'shortTime' }}</span>
-          </div>
-        </div>
+      <!-- Content Layout Wrapper (Dual or Single view) -->
+      <div class="content-body-grid">
+        
+        <!-- Primary Chat Window -->
+        <main class="chat-window" *ngIf="activeViewMode === 'chat' || activeViewMode === 'split'">
+          <!-- Message Thread panel -->
+          <div class="message-thread" #scrollContainer>
+            <div 
+              *ngFor="let msg of session.messages" 
+              [ngClass]="{'user-msg-row': msg.sender === 'user', 'ai-msg-row': msg.sender === 'ai'}"
+              class="msg-row"
+            >
+              <!-- Avatar -->
+              <div class="msg-avatar bg-gradient" *ngIf="msg.sender === 'ai'">
+                <span class="material-icons">smart_toy</span>
+              </div>
+              
+              <!-- Message Bubble -->
+              <div class="msg-bubble">
+                <p>{{ msg.text }}</p>
+                <span class="msg-time">{{ msg.timestamp | date:'shortTime' }}</span>
+              </div>
+            </div>
 
-        <!-- Typing Animation -->
-        <div class="msg-row ai-msg-row" *ngIf="isTyping">
-          <div class="msg-avatar bg-gradient">
-            <span class="material-icons">smart_toy</span>
-          </div>
-          <div class="msg-bubble typing-bubble">
-            <div class="typing-dots">
-              <span class="dot"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
+            <!-- Typing Animation -->
+            <div class="msg-row ai-msg-row" *ngIf="isTyping">
+              <div class="msg-avatar bg-gradient">
+                <span class="material-icons">smart_toy</span>
+              </div>
+              <div class="msg-bubble typing-bubble">
+                <div class="typing-dots">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+
+          <!-- Suggested Chip List -->
+          <div class="chat-suggestions-container">
+            <span class="suggestion-lbl">Suggested bargaining options:</span>
+            <div class="chips-row">
+              <button 
+                *ngFor="let q of suggestedQuestions" 
+                (click)="onSuggestedChip(q)" 
+                class="suggestion-chip"
+              >
+                {{ q }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Footer Message Input Box -->
+          <footer class="chat-footer-controls">
+            <div class="footer-input-bar">
+              <button (click)="onMockAction('Attach File')" class="bar-btn" title="Attach Document">
+                <span class="material-icons">attach_file</span>
+              </button>
+              
+              <button (click)="onMockAction('Microphone')" class="bar-btn" title="Voice Input">
+                <span class="material-icons">mic</span>
+              </button>
+
+              <input 
+                type="text" 
+                [(ngModel)]="userMessageText" 
+                (keydown.enter)="onSend()" 
+                placeholder="Ask AI proxy for a discount, custom layout packages..."
+                class="message-input"
+              >
+
+              <button (click)="onSend()" [disabled]="!userMessageText.trim()" class="btn-send bg-gradient">
+                <span class="material-icons">send</span>
+              </button>
+            </div>
+          </footer>
+        </main>
+
+        <!-- AI Negotiator Chart & Analytics Panel -->
+        <aside class="ai-analytics-panel" *ngIf="activeViewMode === 'chart' || activeViewMode === 'split'">
+          <div class="panel-inner">
+            <!-- Title & AI Status -->
+            <div class="analytics-card-header">
+              <div class="header-title-box">
+                <span class="material-icons title-icon">insights</span>
+                <h5>AI Negotiation Analytics</h5>
+              </div>
+              <span class="ai-sentiment-badge" [ngClass]="'status-' + aiSentimentStatus.toLowerCase().replace(' ', '-')">
+                {{ aiSentimentStatus }}
+              </span>
+            </div>
+
+            <!-- Savings KPI Stat Cards Grid -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Standard Rate</span>
+                <span class="kpi-value">₹{{ session.originalPrice.toLocaleString('en-IN') }}</span>
+              </div>
+              <div class="kpi-card highlight">
+                <span class="kpi-label">Current Offer</span>
+                <span class="kpi-value text-gradient">₹{{ session.currentNegotiatedPrice.toLocaleString('en-IN') }}</span>
+              </div>
+              <div class="kpi-card savings">
+                <span class="kpi-label">Total Saved</span>
+                <span class="kpi-value text-success">₹{{ totalSavings.toLocaleString('en-IN') }}</span>
+                <span class="kpi-sub-tag bg-success-light">{{ savingsPercentage }}% Off</span>
+              </div>
+            </div>
+
+            <!-- SVG Price Trajectory Line Chart -->
+            <div class="chart-container-box">
+              <div class="chart-header-row">
+                <span class="chart-title"><span class="material-icons">trending_down</span> Price Trajectory Graph</span>
+                <span class="chart-legend">
+                  <span class="legend-item"><span class="legend-dot current"></span> Negotiated</span>
+                  <span class="legend-item"><span class="legend-dot floor"></span> 15% Max Limit</span>
+                </span>
+              </div>
+
+              <!-- SVG Visual Chart -->
+              <div class="svg-wrapper">
+                <svg viewBox="0 0 500 200" class="price-chart-svg">
+                  <defs>
+                    <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="var(--color-primary, #6366f1)" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="var(--color-primary, #6366f1)" stop-opacity="0.0"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Horizontal Threshold Line (15% Max Discount Floor) -->
+                  <line 
+                    x1="20" y1="160" x2="480" y2="160" 
+                    stroke="rgba(239, 68, 68, 0.4)" 
+                    stroke-width="1.5" 
+                    stroke-dasharray="4 4"
+                  />
+                  <text x="475" y="153" fill="rgba(239, 68, 68, 0.8)" font-size="10" text-anchor="end" font-weight="600">
+                    Floor: ₹{{ minPriceFloor.toLocaleString('en-IN') }} (15% Max)
+                  </text>
+
+                  <!-- Standard Price Baseline -->
+                  <line 
+                    x1="20" y1="40" x2="480" y2="40" 
+                    stroke="rgba(148, 163, 184, 0.3)" 
+                    stroke-width="1" 
+                    stroke-dasharray="2 2"
+                  />
+
+                  <!-- Gradient Area under Curve -->
+                  <path [attr.d]="svgAreaPath" fill="url(#chartGradient)"/>
+
+                  <!-- Smooth Curve Line -->
+                  <path [attr.d]="svgLinePath" fill="none" stroke="var(--color-primary, #6366f1)" stroke-width="3.5" stroke-linecap="round"/>
+
+                  <!-- Plot Data Nodes -->
+                  <g *ngFor="let pt of pricePoints; let i = index">
+                    <!-- Glow circle for current -->
+                    <circle 
+                      [attr.cx]="pt.x" 
+                      [attr.cy]="pt.y" 
+                      [attr.r]="i === pricePoints.length - 1 ? 8 : 5" 
+                      fill="var(--color-primary, #6366f1)" 
+                      stroke="#ffffff" 
+                      stroke-width="2"
+                    />
+                    <!-- Node Label -->
+                    <text 
+                      [attr.x]="pt.x" 
+                      [attr.y]="pt.y - 12" 
+                      fill="var(--text-primary, #f8fafc)" 
+                      font-size="10" 
+                      font-weight="700"
+                      text-anchor="middle"
+                    >
+                      ₹{{ pt.price.toLocaleString('en-IN') }}
+                    </text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Bargain Progress Meter -->
+            <div class="bargain-progress-card">
+              <div class="meter-labels">
+                <span class="meter-title">AI Discount Limit Progress</span>
+                <span class="meter-val">{{ bargainProgress }}% Reached</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-bar-fill bg-gradient" [style.width.%]="bargainProgress"></div>
+              </div>
+            </div>
+
+            <!-- AI Insight & Next Steps Box -->
+            <div class="ai-recommendation-box glass-panel">
+              <div class="ai-rec-header">
+                <span class="material-icons text-primary">auto_awesome</span>
+                <h6>AI Negotiator Insight</h6>
+              </div>
+              <p class="rec-text">{{ aiRecommendationText }}</p>
+
+              <!-- Quick Bargain Action Buttons -->
+              <div class="rec-actions">
+                <button 
+                  *ngIf="savingsPercentage < 15"
+                  (click)="onSuggestedChip('Can you give a 15% max discount?')" 
+                  class="btn-rec-action"
+                >
+                  Request 15% Max Discount
+                </button>
+                <button 
+                  (click)="onSuggestedChip('What facilities can you exclude to lower price?')" 
+                  class="btn-rec-action"
+                >
+                  Adjust Package Facilities
+                </button>
+                <button 
+                  (click)="onViewFinalQuote()" 
+                  class="btn-rec-action primary bg-gradient"
+                >
+                  Lock Deal & Final Quote
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
       </div>
-
-      <!-- Suggested Chip List -->
-      <div class="chat-suggestions-container">
-        <span class="suggestion-lbl">Suggested bargaining options:</span>
-        <div class="chips-row">
-          <button 
-            *ngFor="let q of suggestedQuestions" 
-            (click)="onSuggestedChip(q)" 
-            class="suggestion-chip"
-          >
-            {{ q }}
-          </button>
-        </div>
-      </div>
-
-      <!-- Footer Message Input Box -->
-      <footer class="chat-footer-controls">
-        <div class="footer-input-bar">
-          <button (click)="onMockAction('Attach File')" class="bar-btn" title="Attach Document">
-            <span class="material-icons">attach_file</span>
-          </button>
-          
-          <button (click)="onMockAction('Microphone')" class="bar-btn" title="Voice Input">
-            <span class="material-icons">mic</span>
-          </button>
-
-          <input 
-            type="text" 
-            [(ngModel)]="userMessageText" 
-            (keydown.enter)="onSend()" 
-            placeholder="Ask AI proxy for a discount, custom layout packages..."
-            class="message-input"
-          >
-
-          <button (click)="onSend()" [disabled]="!userMessageText.trim()" class="btn-send bg-gradient">
-            <span class="material-icons">send</span>
-          </button>
-        </div>
-      </footer>
-    </main>
+    </div>
 
   </div>
 </div>

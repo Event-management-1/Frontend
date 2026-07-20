@@ -33,13 +33,15 @@ export class SupplierMarketplaceComponent implements OnInit {
   }
 
   applyFilters() {
-    this.suppliers = this.supplierService.filterSuppliers(
+    this.supplierService.filterSuppliers(
       this.selectedCategory,
       0,
       this.maxPrice,
       this.minRating,
       this.searchQuery
-    );
+    ).subscribe(data => {
+      this.suppliers = data;
+    });
   }
 
   resetFilters() {

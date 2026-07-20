@@ -11,24 +11,25 @@ import { FinalQuoteComponent } from './pages/final-quote/final-quote.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
+import { authGuard, guestGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  // Public Routes
+  // Public Routes (Accessible without login)
   { path: '', component: LandingPageComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent },
+  { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
+  { path: 'register', component: RegisterComponent, canActivate: [guestGuard] },
 
-  // Authenticated Routes
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'create-event', component: CreateEventComponent },
-  { path: 'marketplace', component: SupplierMarketplaceComponent },
-  { path: 'supplier-details/:id', component: SupplierDetailsComponent },
-  { path: 'chat/:id', component: NegotiationChatComponent },
-  { path: 'quote/:id', component: FinalQuoteComponent },
-  { path: 'profile', component: ProfileComponent },
+  // Authenticated Protected Routes (Requires login)
+  { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard] },
+  { path: 'create-event', component: CreateEventComponent, canActivate: [authGuard] },
+  { path: 'marketplace', component: SupplierMarketplaceComponent, canActivate: [authGuard] },
+  { path: 'supplier-details/:id', component: SupplierDetailsComponent, canActivate: [authGuard] },
+  { path: 'chat/:id', component: NegotiationChatComponent, canActivate: [authGuard] },
+  { path: 'quote/:id', component: FinalQuoteComponent, canActivate: [authGuard] },
+  { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
 
-  // Admin Route
-  { path: 'admin', component: AdminDashboardComponent },
+  // Admin Protected Route
+  { path: 'admin', component: AdminDashboardComponent, canActivate: [authGuard] },
 
   // 404 Fallback — must be LAST
   { path: '**', component: NotFoundComponent }
