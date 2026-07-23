@@ -96,6 +96,97 @@ const MOCK_SUPPLIERS: Supplier[] = [
     reviews: [
       { author: 'Marcus V.', rating: 5, comment: 'Had the crowd dancing until 2 AM! Excellent track selections.', date: '2026-07-02' }
     ]
+  },
+  {
+    id: '6',
+    name: 'Cozy Corner Cafe',
+    category: 'Venue',
+    rating: 4.6,
+    price: 8000,
+    location: 'Downtown City Center',
+    image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=800',
+    description: 'A warm, aesthetic cafe ideal for intimate birthday celebrations, family get-togethers, and small reunions. Seats up to 25 guests comfortably.',
+    facilities: ['Cozy Seating', 'Music System', 'Free WiFi', 'Birthday Decoration Support', 'Dessert Platter Option'],
+    gallery: [
+      'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=800'
+    ],
+    reviews: [
+      { author: 'Aisha K.', rating: 5, comment: 'Perfect place for my birthday party! Loved the aesthetic ambiance.', date: '2026-06-12' },
+      { author: 'Karan P.', rating: 4, comment: 'Great food and compact cozy environment for an evening get-together.', date: '2026-07-01' }
+    ]
+  },
+  {
+    id: '7',
+    name: 'Budget Bites Catering',
+    category: 'Catering',
+    rating: 4.5,
+    price: 5000,
+    location: 'North Suburbs',
+    image: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800',
+    description: 'Affordable and delicious catering specializing in small events, birthday parties, and casual family get-togethers. Customized snack and fast-food packages.',
+    facilities: ['Buffet Style', 'Snack Platters', 'Kid-friendly Menu', 'Fast Setup', 'Trash Disposal'],
+    gallery: [
+      'https://images.unsplash.com/photo-1490717064594-3b8c6976124f?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=800'
+    ],
+    reviews: [
+      { author: 'Suresh Kumar', rating: 5, comment: 'The snack platters were tasty and very affordable for our gathering.', date: '2026-05-18' }
+    ]
+  },
+  {
+    id: '8',
+    name: 'SnapShot Indie Photography',
+    category: 'Photography',
+    rating: 4.4,
+    price: 10000,
+    location: 'West Metro',
+    image: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800',
+    description: 'Budget-friendly freelance photography service. Excellent candid coverage for birthday parties, family get-togethers, and small warm gatherings.',
+    facilities: ['1 Photographer', 'Candid Shots', 'Digital Album Delivery', 'Edit Selection', '3-Day Turnaround'],
+    gallery: [
+      'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=800'
+    ],
+    reviews: [
+      { author: 'Divya S.', rating: 4, comment: 'Very friendly photographer. Delivered the birthday album in just 2 days!', date: '2026-07-15' }
+    ]
+  },
+  {
+    id: '9',
+    name: 'Balloon Magic Decorators',
+    category: 'Decoration',
+    rating: 4.5,
+    price: 6000,
+    location: 'South City Side',
+    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=800',
+    description: 'Creative balloon design and banner setups for kid birthdays, anniversaries, and casual get-together backdrops. Simple and budget-friendly.',
+    facilities: ['Theme Balloons', 'Happy Birthday Banner', 'LED Fairy Lights', 'Table Decor', 'Prompt Setup'],
+    gallery: [
+      'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=800'
+    ],
+    reviews: [
+      { author: 'Neha Sharma', rating: 5, comment: 'Loved the custom balloon arch! The kids were thrilled.', date: '2026-06-30' }
+    ]
+  },
+  {
+    id: '10',
+    name: 'Jukebox Sound & DJ',
+    category: 'DJ',
+    rating: 4.3,
+    price: 9000,
+    location: 'East Coast Line',
+    image: 'https://images.unsplash.com/photo-1516873240891-4bf014598ab4?auto=format&fit=crop&q=80&w=800',
+    description: 'Compact party speaker rentals and custom playlist DJ setup. Perfect for house parties, cafes, and rooftop get-togethers.',
+    facilities: ['Portable PA Speakers', 'Bluetooth Mics', 'Custom Playlists', 'Laser Party Lights', 'Haze Effect'],
+    gallery: [
+      'https://images.unsplash.com/photo-1516873240891-4bf014598ab4?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800'
+    ],
+    reviews: [
+      { author: 'Rohan G.', rating: 4, comment: 'Loud and clear sound. Set up perfectly on my terrace for a get-together.', date: '2026-07-10' }
+    ]
   }
 ];
 

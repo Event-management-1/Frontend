@@ -49,6 +49,19 @@ export class EventService {
     }
   }
 
+  async updateEventStatus(eventId: string, status: string): Promise<void> {
+    try {
+      await firstValueFrom(
+        this.http.put(`${this.apiUrl}/${eventId}/status`, { status }).pipe(
+          catchError(() => of(null))
+        )
+      );
+      this.events.update(list => list.map(evt => evt.id === eventId ? { ...evt, status } : evt));
+    } catch {
+      this.events.update(list => list.map(evt => evt.id === eventId ? { ...evt, status } : evt));
+    }
+  }
+
   getEvents() {
     return this.events;
   }

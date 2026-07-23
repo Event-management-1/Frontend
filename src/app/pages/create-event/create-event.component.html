@@ -8,10 +8,63 @@
   <div class="content-container anim-fade">
     <header class="page-header">
       <h1>Create New <span class="text-gradient">Event Profile</span></h1>
-      <p>Configure your event parameters and let NegotiateAI analyze your requirements to find the best-matched suppliers.</p>
+      <p>Configure your event parameters and let NegotiateAI analyze your budget & requirements to find the best-matched suppliers.</p>
     </header>
 
-    <div class="form-card rounded-card glass-panel">
+    <!-- Confirmation Banner View when Event is Saved & Confirmed -->
+    <div class="confirmation-card glass-panel anim-slide-up" *ngIf="confirmedEvent">
+      <div class="confirmation-header">
+        <div class="header-title">
+          <span class="material-icons check-circle-icon">check_circle</span>
+          <div>
+            <h2>Event Profile <span class="text-gradient">Confirmed!</span></h2>
+            <p class="sub-text">Event record has been generated and persisted in MySQL database table `events`.</p>
+          </div>
+        </div>
+        <span class="badge-status accepted">
+          <span class="material-icons tiny-icon">verified</span> {{ confirmedEvent.status || 'Confirmed' }}
+        </span>
+      </div>
+
+      <div class="event-details-grid">
+        <div class="detail-box">
+          <span class="label">Event ID</span>
+          <span class="value font-mono">{{ confirmedEvent.id }}</span>
+        </div>
+        <div class="detail-box">
+          <span class="label">Event Name</span>
+          <span class="value">{{ confirmedEvent.name }}</span>
+        </div>
+        <div class="detail-box">
+          <span class="label">Event Type</span>
+          <span class="value">{{ confirmedEvent.type }}</span>
+        </div>
+        <div class="detail-box">
+          <span class="label">Location & Date</span>
+          <span class="value">{{ confirmedEvent.location }} | {{ confirmedEvent.date }}</span>
+        </div>
+        <div class="detail-box">
+          <span class="label">Headcount</span>
+          <span class="value">{{ confirmedEvent.guestsCount }} Guests</span>
+        </div>
+        <div class="detail-box">
+          <span class="label">Target Budget</span>
+          <span class="value text-gradient">₹{{ confirmedEvent.budget | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <button (click)="onGoToMarketplace()" class="btn-generate bg-gradient">
+          <span class="material-icons">storefront</span> Explore Supplier Marketplace & Negotiate
+        </button>
+        <button (click)="onCreateAnother()" class="btn-secondary-action">
+          <span class="material-icons">add_circle_outline</span> Create Another Event
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Creation Form (Shown when not confirmed or resetting) -->
+    <div class="form-card rounded-card glass-panel" *ngIf="!confirmedEvent">
       <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="event-form">
         
         <!-- Row 1: Event Name & Type -->
@@ -46,8 +99,18 @@
           </div>
         </div>
 
-        <!-- Row 2: Location & Date -->
+        <!-- Row 2: Venue Type, Location & Date -->
         <div class="form-row-2">
+          <div class="form-group">
+            <label for="venueType">Venue Style / Preference</label>
+            <select 
+              id="venueType" 
+              formControlName="venueType"
+            >
+              <option *ngFor="let vType of venueTypes" [value]="vType">{{ vType }}</option>
+            </select>
+          </div>
+
           <div class="form-group">
             <label for="location">Location / City</label>
             <input 
@@ -61,7 +124,9 @@
               Event location is required
             </span>
           </div>
+        </div>
 
+        <div class="form-row-2">
           <div class="form-group">
             <label for="date">Event Date</label>
             <input 
@@ -74,10 +139,7 @@
               Please select a valid date
             </span>
           </div>
-        </div>
 
-        <!-- Row 3: Guests & Budget -->
-        <div class="form-row-2">
           <div class="form-group">
             <label for="guestsCount">Estimated Guests Count</label>
             <input 
@@ -90,11 +152,11 @@
             <span class="error-msg" *ngIf="eventForm.get('guestsCount')?.touched && eventForm.get('guestsCount')?.hasError('required')">
               Guest count is required
             </span>
-            <span class="error-msg" *ngIf="eventForm.get('guestsCount')?.touched && eventForm.get('guestsCount')?.hasError('min')">
-              Must be at least 1 guest
-            </span>
           </div>
+        </div>
 
+        <!-- Budget & GenAI Breakdown Trigger -->
+        <div class="form-row-2 align-items-end">
           <div class="form-group">
             <label for="budget">Target Budget (₹)</label>
             <input 
@@ -107,14 +169,62 @@
             <span class="error-msg" *ngIf="eventForm.get('budget')?.touched && eventForm.get('budget')?.hasError('required')">
               Budget is required
             </span>
-            <span class="error-msg" *ngIf="eventForm.get('budget')?.touched && eventForm.get('budget')?.hasError('min')">
-              Must be a valid positive budget amount
-            </span>
+          </div>
+
+          <div class="form-group">
+            <button 
+              type="button" 
+              (click)="onNegotiateBudget()" 
+              [disabled]="isNegotiating || !eventForm.get('budget')?.value" 
+              class="btn-ai-negotiate"
+            >
+              <span class="material-icons spin-icon" *ngIf="isNegotiating">sync</span>
+              <span class="material-icons" *ngIf="!isNegotiating">smart_toy</span>
+              {{ isNegotiating ? 'AI Negotiating...' : 'GenAI Budget Breakdown' }}
+            </button>
           </div>
         </div>
 
-        <!-- Row 4: Custom Requirements Description -->
-        <div class="form-group">
+        <!-- AI Budget Breakdown Display Card -->
+        <div class="ai-breakdown-card glass-panel" *ngIf="negotiationResult">
+          <div class="breakdown-header">
+            <h3><span class="material-icons">psychology</span> GenAI Budget Allocation & Negotiation Result</h3>
+            <span class="badge-status" [ngClass]="negotiationResult.status.toLowerCase()">
+              {{ negotiationResult.status }}
+            </span>
+          </div>
+
+          <div class="breakdown-grid">
+            <div class="metric-box">
+              <span class="metric-label">🏛️ Venue Cost</span>
+              <span class="metric-val text-gradient">₹{{ negotiationResult.venue_price | number:'1.2-2' }}</span>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">🍽️ Catering Cost</span>
+              <span class="metric-val text-gradient">₹{{ negotiationResult.catering_price | number:'1.2-2' }}</span>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">💰 Total Negotiated</span>
+              <span class="metric-val">₹{{ negotiationResult.total_price | number:'1.2-2' }}</span>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">🔄 AI Bargain Rounds</span>
+              <span class="metric-val">{{ negotiationResult.negotiation_rounds }} Round(s)</span>
+            </div>
+          </div>
+
+          <div class="reason-box">
+            <strong>AI Negotiation Strategy & Justification:</strong>
+            <p>{{ negotiationResult.reason }}</p>
+            <small class="db-saved-tag"><span class="material-icons tiny-icon">cloud_done</span> Saved to RDS MySQL database table `negotiations`</small>
+          </div>
+        </div>
+
+        <!-- Custom Requirements Description -->
+        <div class="form-group margin-top-md">
           <label for="requirements">Specific Requirements / Themes</label>
           <textarea 
             id="requirements" 
@@ -134,7 +244,7 @@
         <!-- Submit Button Section -->
         <div class="submit-section">
           <button type="submit" [disabled]="eventForm.invalid" class="btn-generate bg-gradient">
-            <span class="material-icons">auto_awesome</span> Generate Requirements Checklist
+            <span class="material-icons">check_circle</span> Confirm & Create Event Profile
           </button>
         </div>
       </form>

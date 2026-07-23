@@ -8,4 +8,5 @@ export interface EventReqs {
   budget: number;
   requirements: string;
   generatedReqsText?: string;
+  status?: string;
 }

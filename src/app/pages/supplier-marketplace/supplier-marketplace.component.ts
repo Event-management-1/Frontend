@@ -19,7 +19,7 @@ export class SupplierMarketplaceComponent implements OnInit {
 
   // Filters state
   selectedCategory = '';
-  maxPrice = 300000;
+  maxPrice = 500000;
   minRating = 0;
   searchQuery = '';
 
@@ -46,7 +46,7 @@ export class SupplierMarketplaceComponent implements OnInit {
 
   resetFilters() {
     this.selectedCategory = '';
-    this.maxPrice = 300000;
+    this.maxPrice = 500000;
     this.minRating = 0;
     this.searchQuery = '';
     this.applyFilters();
